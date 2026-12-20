@@ -1,0 +1,646 @@
+<!DOCTYPE html>
+<html lang="pl">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="robots" content="noindex, nofollow">
+  <title>Generator Animacji na Instagram | MMK Druk3D Studio</title>
+  <link rel="icon" href="/favicon.svg" type="image/svg+xml">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Roboto:wght@400;500;700;900&display=swap" rel="stylesheet">
+  <style>
+    :root {
+      --bg: #0b0b0d;
+      --card: #141418;
+      --border: rgba(212, 175, 55, 0.28);
+      --gold: #d4af37;
+      --gold-light: #f5dc8c;
+      --text: #f5f2ea;
+      --muted: #b6afa0;
+    }
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    body {
+      font-family: 'Roboto', system-ui, sans-serif;
+      background: var(--bg);
+      color: var(--text);
+      min-height: 100vh;
+      padding: 28px 20px 56px;
+    }
+    .wrap {
+      max-width: 1120px;
+      margin: 0 auto;
+    }
+    .topbar {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 14px;
+      margin-bottom: 28px;
+      padding-bottom: 18px;
+      border-bottom: 1px solid var(--border);
+    }
+    .topbar h1 {
+      font-size: 1.45rem;
+      color: var(--gold-light);
+    }
+    .topbar a {
+      color: var(--gold);
+      text-decoration: none;
+      font-weight: 600;
+      font-size: 0.92rem;
+    }
+    .layout {
+      display: grid;
+      grid-template-columns: auto 1fr;
+      gap: 32px;
+      align-items: start;
+    }
+    .stage-panel {
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: 24px;
+      padding: 20px;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 16px;
+    }
+    canvas {
+      border-radius: 16px;
+      border: 1px solid rgba(212, 175, 55, 0.45);
+      box-shadow: 0 14px 40px rgba(0, 0, 0, 0.7), 0 0 24px rgba(212, 175, 55, 0.12);
+      background: #0b0b0d;
+      display: block;
+      max-width: 100%;
+    }
+    .controls {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 10px;
+      justify-content: center;
+      width: 100%;
+    }
+    .btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 8px;
+      padding: 12px 20px;
+      border-radius: 999px;
+      font-family: inherit;
+      font-size: 0.92rem;
+      font-weight: 700;
+      cursor: pointer;
+      border: none;
+      transition: transform 0.15s ease, box-shadow 0.2s ease;
+    }
+    .btn:active { transform: scale(0.98); }
+    .btn-gold {
+      background: linear-gradient(135deg, #f0d06b 0%, #d4af37 55%, #b68f22 100%);
+      color: #110e06;
+      box-shadow: 0 6px 20px rgba(212, 175, 55, 0.3);
+    }
+    .btn-gold:hover { box-shadow: 0 8px 28px rgba(212, 175, 55, 0.45); }
+    .btn-outline {
+      background: transparent;
+      color: var(--gold-light);
+      border: 1px solid var(--border);
+    }
+    .btn-outline.active {
+      background: rgba(212, 175, 55, 0.18);
+      border-color: var(--gold);
+    }
+    .btn:disabled { opacity: 0.5; cursor: not-allowed; }
+    .status-bar {
+      font-size: 0.85rem;
+      color: var(--muted);
+      text-align: center;
+      min-height: 20px;
+    }
+    .info-panel {
+      display: flex;
+      flex-direction: column;
+      gap: 20px;
+    }
+    .box {
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: 20px;
+      padding: 24px;
+    }
+    .box h2 {
+      font-size: 1.15rem;
+      color: var(--gold-light);
+      margin-bottom: 12px;
+    }
+    .box p, .box li {
+      color: var(--muted);
+      font-size: 0.93rem;
+      line-height: 1.65;
+    }
+    .box ul {
+      margin-left: 18px;
+      margin-top: 8px;
+    }
+    .caption-area {
+      width: 100%;
+      min-height: 270px;
+      background: #0d0d10;
+      color: var(--text);
+      border: 1px solid rgba(212, 175, 55, 0.25);
+      border-radius: 12px;
+      padding: 16px;
+      font-family: inherit;
+      font-size: 0.92rem;
+      line-height: 1.6;
+      resize: vertical;
+      margin-bottom: 12px;
+    }
+    @media (max-width: 860px) {
+      .layout { grid-template-columns: 1fr; }
+    }
+  </style>
+</head>
+<body>
+  <div class="wrap">
+    <div class="topbar">
+      <h1>🎬 Animacja na Instagram — MMK Druk3D Studio</h1>
+      <a href="/">← Wróć na stronę główną</a>
+    </div>
+
+    <div class="layout">
+      <!-- Podgląd animacji + eksport -->
+      <div class="stage-panel">
+        <div class="controls">
+          <button type="button" class="btn btn-outline active" id="btn-reels">📱 Reels / Story (9:16)</button>
+          <button type="button" class="btn btn-outline" id="btn-square">🟦 Post Kwadrat (1:1)</button>
+        </div>
+
+        <canvas id="ig-canvas" width="1080" height="1920" style="width: 340px; height: 604px;"></canvas>
+
+        <div class="controls">
+          <button type="button" class="btn btn-outline" id="btn-restart">🔄 Odtwórz od początku</button>
+          <button type="button" class="btn btn-gold" id="btn-record">⬇️ Pobierz wideo (12 s)</button>
+        </div>
+        <div class="status-bar" id="status-bar">Podgląd na żywo 60 FPS • kliknij „Pobierz wideo”, aby zapisać plik gotowy do wrzucenia na Instagram.</div>
+      </div>
+
+      <!-- Gotowy opis + hashtagi -->
+      <div class="info-panel">
+        <div class="box">
+          <h2>📝 Gotowy opis pod post / Reels (do skopiowania)</h2>
+          <textarea class="caption-area" id="ig-caption">Masz plik STL? Zamień go w gotowy wydruk 3D bez czekania na wycenę! ⚡🖨️
+
+W MMK Druk3D Studio wycenisz swój model online w 2 sekundy:
+1️⃣ Wgrywasz plik STL / OBJ / 3MF / STEP
+2️⃣ Oglądasz podgląd 3D i wybierasz materiał: PLA, PETG, ABS lub elastyczny TPU
+3️⃣ Zamawiasz z wysyłką do Paczkomatu InPost w 24–48 h 📦
+
+Prototypy, obudowy elektroniki, części techniczne, uchwyty i uszczelki — wszystko w jednym miejscu.
+
+👉 Wyceń swój projekt teraz — link w BIO!
+
+#druk3d #drukowanie3d #wydruki3d #druk3dnazamowienie #drukarka3d #stl #filament #pla #petg #abs #tpu #prototypowanie #projektowanie3d #cad #fdm #mmkdruk3d #polskidruk3d #inpost</textarea>
+          <button type="button" class="btn btn-gold" id="btn-copy">📋 Kopiuj opis i hashtagi</button>
+        </div>
+
+        <div class="box">
+          <h2>✨ Co zawiera animacja (12 sekund, 60 FPS):</h2>
+          <ul>
+            <li><strong>0–3 s (Hook):</strong> Złoty skan głowicy drukarki 3D, odsłonięcie czarno-złotego logo <strong>MMK</strong> i hasło „MASZ MODEL 3D?”.</li>
+            <li><strong>3–6,5 s (Efekt 3D):</strong> Obracająca się w czasie rzeczywistym bryła 3D (wireframe → złota bryła) na siatce stołu roboczego + animowany kalkulator <em>STL → 32 g → 32,00 zł</em>.</li>
+            <li><strong>6,5–9,5 s (Prezentacja):</strong> Płynny najazd na drukarkę 3D i materiały <em>PLA • PETG • ABS • TPU</em> + wysyłka <em>InPost 24–48 h</em>.</li>
+            <li><strong>9,5–12 s (CTA):</strong> Plansza końcowa <strong>MMK Druk3D Studio</strong> z pulsującym przyciskiem „WYCEŃ ONLINE • LINK W BIO”.</li>
+          </ul>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <script>
+    const canvas = document.getElementById('ig-canvas');
+    const ctx = canvas.getContext('2d');
+    const statusBar = document.getElementById('status-bar');
+
+    const DURATION = 12.0; // 12 sekund pętli
+    let mode = 'reels'; // 'reels' (1080x1920) | 'square' (1080x1080)
+    let startTime = performance.now();
+    let isRecording = false;
+
+    // Załaduj grafiki projektu
+    const imgs = {
+      logo: new Image(),
+      hero: new Image(),
+      materials: new Image()
+    };
+    imgs.logo.src = '/images/mmk-logo.jpg';
+    imgs.hero.src = '/images/hero-3dprint.jpg';
+    imgs.materials.src = '/images/materials-3d.jpg';
+
+    // Złote cząsteczki tła
+    const particles = Array.from({ length: 42 }, (_, i) => ({
+      x: (i * 97) % 1080,
+      y: (i * 173) % 1920,
+      r: 1.5 + (i % 4),
+      speed: 18 + (i % 5) * 10,
+      alpha: 0.2 + (i % 5) * 0.12
+    }));
+
+    // Wierzchołki sześcianu 3D (do obracającej się siatki STL)
+    const cubeVerts = [
+      [-1,-1,-1],[1,-1,-1],[1,1,-1],[-1,1,-1],
+      [-1,-1,1],[1,-1,1],[1,1,1],[-1,1,1]
+    ];
+    const cubeEdges = [
+      [0,1],[1,2],[2,3],[3,0],
+      [4,5],[5,6],[6,7],[7,4],
+      [0,4],[1,5],[2,6],[3,7],
+      [0,2],[4,6],[0,5],[2,7] // przekątne trójkątów STL
+    ];
+
+    function clamp01(v) { return Math.max(0, Math.min(1, v)); }
+    function easeOutCubic(t) { return 1 - Math.pow(1 - clamp01(t), 3); }
+
+    function drawRoundedRect(x, y, w, h, r) {
+      ctx.beginPath();
+      ctx.moveTo(x + r, y);
+      ctx.arcTo(x + w, y, x + w, y + h, r);
+      ctx.arcTo(x + w, y + h, x, y + h, r);
+      ctx.arcTo(x, y + h, x, y, r);
+      ctx.arcTo(x, y, x + w, y, r);
+      ctx.closePath();
+    }
+
+    function drawCoverImage(img, x, y, w, h, zoom = 1) {
+      if (!img.complete || !img.naturalWidth) return;
+      ctx.save();
+      drawRoundedRect(x, y, w, h, 36);
+      ctx.clip();
+      const iw = img.naturalWidth;
+      const ih = img.naturalHeight;
+      const scale = Math.max(w / iw, h / ih) * zoom;
+      const dw = iw * scale;
+      const dh = ih * scale;
+      ctx.drawImage(img, x + (w - dw) / 2, y + (h - dh) / 2, dw, dh);
+      ctx.restore();
+    }
+
+    function renderFrame(t) {
+      const W = canvas.width;
+      const H = canvas.height;
+      const cx = W / 2;
+      const cy = H / 2;
+      const isSquare = mode === 'square';
+
+      // 1. Obsydianowe tło ze złotą poświatą
+      const bgGrad = ctx.createRadialGradient(cx, cy * 0.6, 40, cx, cy, H * 0.78);
+      bgGrad.addColorStop(0, '#221c10');
+      bgGrad.addColorStop(0.45, '#111014');
+      bgGrad.addColorStop(1, '#08080a');
+      ctx.fillStyle = bgGrad;
+      ctx.fillRect(0, 0, W, H);
+
+      // Złote cząsteczki unoszące się w górę
+      for (const p of particles) {
+        const py = ((p.y - t * p.speed) % H + H) % H;
+        ctx.beginPath();
+        ctx.arc(p.x, py, p.r, 0, Math.PI * 2);
+        ctx.fillStyle = `rgba(212, 175, 55, ${p.alpha})`;
+        ctx.fill();
+      }
+
+      // Delikatna złota ramka premium
+      ctx.strokeStyle = 'rgba(212, 175, 55, 0.25)';
+      ctx.lineWidth = 3;
+      drawRoundedRect(34, 34, W - 68, H - 68, 42);
+      ctx.stroke();
+
+      // === SCENA 1 (0 - 3.0s): LOGO MMK + HOOK ===
+      if (t < 3.0) {
+        const p = easeOutCubic(t / 1.1);
+        const fadeOut = t > 2.5 ? 1 - (t - 2.5) / 0.5 : 1;
+        ctx.save();
+        ctx.globalAlpha = clamp01(p * fadeOut);
+
+        const logoSize = isSquare ? 320 : 380;
+        const logoY = isSquare ? cy - 230 : cy - 340;
+        drawCoverImage(imgs.logo, cx - logoSize / 2, logoY, logoSize, logoSize, 1.06);
+
+        // Złota ramka wokół logo
+        ctx.strokeStyle = '#d4af37';
+        ctx.lineWidth = 4;
+        drawRoundedRect(cx - logoSize / 2, logoY, logoSize, logoSize, 36);
+        ctx.stroke();
+
+        // Linia lasera / głowicy drukarki skanująca logo
+        if (t < 1.8) {
+          const scanY = logoY + (t / 1.8) * logoSize;
+          const scanGrad = ctx.createLinearGradient(cx - logoSize / 2, scanY, cx + logoSize / 2, scanY);
+          scanGrad.addColorStop(0, 'rgba(212,175,55,0)');
+          scanGrad.addColorStop(0.5, 'rgba(245,220,140,0.95)');
+          scanGrad.addColorStop(1, 'rgba(212,175,55,0)');
+          ctx.fillStyle = scanGrad;
+          ctx.fillRect(cx - logoSize / 2, scanY - 3, logoSize, 6);
+        }
+
+        // Nagłówek
+        ctx.textAlign = 'center';
+        ctx.fillStyle = '#f5dc8c';
+        ctx.font = '700 34px Roboto, sans-serif';
+        ctx.fillText('MMK DRUK3D STUDIO', cx, logoY + logoSize + 85);
+
+        ctx.fillStyle = '#f5f2ea';
+        ctx.font = '900 74px Roboto, sans-serif';
+        ctx.fillText('MASZ MODEL 3D?', cx, logoY + logoSize + 185);
+
+        ctx.fillStyle = '#b6afa0';
+        ctx.font = '500 38px Roboto, sans-serif';
+        ctx.fillText('Wydrukujemy go dla Ciebie', cx, logoY + logoSize + 255);
+        ctx.restore();
+      }
+
+      // === SCENA 2 (3.0 - 6.5s): OBRACAJĄCA SIĘ SIATKA 3D STL + KALKULATOR ===
+      else if (t < 6.5) {
+        const lt = t - 3.0;
+        const p = easeOutCubic(lt / 0.7);
+        const fadeOut = lt > 3.0 ? 1 - (lt - 3.0) / 0.5 : 1;
+        ctx.save();
+        ctx.globalAlpha = clamp01(p * fadeOut);
+
+        ctx.textAlign = 'center';
+        ctx.fillStyle = '#d4af37';
+        ctx.font = '700 32px Roboto, sans-serif';
+        ctx.fillText('AUTOMATYCZNA WYCENA Z PLIKU STL', cx, isSquare ? 150 : 280);
+
+        ctx.fillStyle = '#f5f2ea';
+        ctx.font = '900 64px Roboto, sans-serif';
+        ctx.fillText('WYCENA W 2 SEKUNDY', cx, isSquare ? 230 : 370);
+
+        // Siatka stołu roboczego w perspektywie
+        const gridY = isSquare ? cy + 80 : cy + 70;
+        ctx.strokeStyle = 'rgba(212, 175, 55, 0.22)';
+        ctx.lineWidth = 2;
+        for (let i = -4; i <= 4; i++) {
+          ctx.beginPath();
+          ctx.moveTo(cx + i * 70, gridY - 40);
+          ctx.lineTo(cx + i * 115, gridY + 120);
+          ctx.stroke();
+        }
+        for (let j = 0; j <= 4; j++) {
+          const y = gridY - 40 + j * 40;
+          const halfW = 280 + j * 45;
+          ctx.beginPath();
+          ctx.moveTo(cx - halfW, y);
+          ctx.lineTo(cx + halfW, y);
+          ctx.stroke();
+        }
+
+        // Obracający się model 3D (siatka STL)
+        const angleY = lt * 1.45;
+        const angleX = 0.45 + Math.sin(lt * 1.2) * 0.2;
+        const scale = isSquare ? 145 : 175;
+        const modelCy = isSquare ? cy - 25 : cy - 55;
+
+        const projected = cubeVerts.map(([vx, vy, vz]) => {
+          // obrót Y
+          let x1 = vx * Math.cos(angleY) - vz * Math.sin(angleY);
+          let z1 = vx * Math.sin(angleY) + vz * Math.cos(angleY);
+          // obrót X
+          let y2 = vy * Math.cos(angleX) - z1 * Math.sin(angleX);
+          let z2 = vy * Math.sin(angleX) + z1 * Math.cos(angleX);
+          const fov = 4.2 / (4.2 + z2);
+          return [cx + x1 * scale * fov, modelCy + y2 * scale * fov];
+        });
+
+        ctx.strokeStyle = '#f5dc8c';
+        ctx.lineWidth = 4;
+        ctx.shadowColor = 'rgba(212, 175, 55, 0.7)';
+        ctx.shadowBlur = 16;
+        for (const [a, b] of cubeEdges) {
+          ctx.beginPath();
+          ctx.moveTo(projected[a][0], projected[a][1]);
+          ctx.lineTo(projected[b][0], projected[b][1]);
+          ctx.stroke();
+        }
+        ctx.shadowBlur = 0;
+
+        // Karta z animowaną wyceną
+        const cardW = 820;
+        const cardH = 190;
+        const cardX = cx - cardW / 2;
+        const cardY = isSquare ? H - 280 : H - 460;
+        ctx.fillStyle = 'rgba(24, 22, 18, 0.92)';
+        drawRoundedRect(cardX, cardY, cardW, cardH, 28);
+        ctx.fill();
+        ctx.strokeStyle = 'rgba(212, 175, 55, 0.55)';
+        ctx.lineWidth = 2.5;
+        ctx.stroke();
+
+        const grams = Math.min(32, Math.floor(lt * 18));
+        const price = (grams * 1.0).toFixed(2).replace('.', ',');
+        ctx.fillStyle = '#b6afa0';
+        ctx.font = '500 32px Roboto, sans-serif';
+        ctx.fillText('model_prototyp.stl  •  PLA 20% infill', cx, cardY + 64);
+
+        ctx.fillStyle = '#f5dc8c';
+        ctx.font = '900 58px Roboto, sans-serif';
+        ctx.fillText(`${grams} g  →  ${price} zł`, cx, cardY + 144);
+
+        ctx.restore();
+      }
+
+      // === SCENA 3 (6.5 - 9.5s): DRUKARKA 3D + MATERIAŁY + INPOST ===
+      else if (t < 9.5) {
+        const lt = t - 6.5;
+        const p = easeOutCubic(lt / 0.6);
+        const fadeOut = lt > 2.5 ? 1 - (lt - 2.5) / 0.5 : 1;
+        ctx.save();
+        ctx.globalAlpha = clamp01(p * fadeOut);
+
+        const imgW = 900;
+        const imgH = isSquare ? 440 : 540;
+        const imgX = cx - imgW / 2;
+        const imgY = isSquare ? 150 : 300;
+        const activeImg = lt < 1.5 ? imgs.hero : imgs.materials;
+        drawCoverImage(activeImg, imgX, imgY, imgW, imgH, 1.0 + lt * 0.04);
+
+        ctx.strokeStyle = 'rgba(212, 175, 55, 0.5)';
+        ctx.lineWidth = 3;
+        drawRoundedRect(imgX, imgY, imgW, imgH, 36);
+        ctx.stroke();
+
+        ctx.textAlign = 'center';
+        ctx.fillStyle = '#f5f2ea';
+        ctx.font = '900 62px Roboto, sans-serif';
+        ctx.fillText('4 MATERIAŁY PREMIUM', cx, imgY + imgH + 100);
+
+        // Pigułki materiałów
+        const mats = ['PLA', 'PETG', 'ABS', 'TPU'];
+        const pillW = 190;
+        const gap = 24;
+        const startX = cx - (mats.length * pillW + (mats.length - 1) * gap) / 2;
+        const pillY = imgY + imgH + 150;
+
+        mats.forEach((m, i) => {
+          const px = startX + i * (pillW + gap);
+          ctx.fillStyle = '#251e10';
+          drawRoundedRect(px, pillY, pillW, 74, 37);
+          ctx.fill();
+          ctx.strokeStyle = '#d4af37';
+          ctx.lineWidth = 2.5;
+          ctx.stroke();
+
+          ctx.fillStyle = '#f5dc8c';
+          ctx.font = '700 34px Roboto, sans-serif';
+          ctx.fillText(m, px + pillW / 2, pillY + 49);
+        });
+
+        ctx.fillStyle = '#b6afa0';
+        ctx.font = '600 36px Roboto, sans-serif';
+        ctx.fillText('📦 Wysyłka Paczkomat InPost w 24–48 h', cx, pillY + 155);
+
+        ctx.restore();
+      }
+
+      // === SCENA 4 (9.5 - 12.0s): CTA END CARD ===
+      else {
+        const lt = t - 9.5;
+        const p = easeOutCubic(lt / 0.6);
+        ctx.save();
+        ctx.globalAlpha = clamp01(p);
+
+        const logoSize = isSquare ? 240 : 300;
+        const logoY = isSquare ? 150 : 380;
+        drawCoverImage(imgs.logo, cx - logoSize / 2, logoY, logoSize, logoSize, 1.06);
+        ctx.strokeStyle = '#d4af37';
+        ctx.lineWidth = 4;
+        drawRoundedRect(cx - logoSize / 2, logoY, logoSize, logoSize, 32);
+        ctx.stroke();
+
+        ctx.textAlign = 'center';
+        ctx.fillStyle = '#f5f2ea';
+        ctx.font = '900 66px Roboto, sans-serif';
+        ctx.fillText('WGRAJ STL I ZAMÓW', cx, logoY + logoSize + 115);
+
+        ctx.fillStyle = '#b6afa0';
+        ctx.font = '500 38px Roboto, sans-serif';
+        ctx.fillText('Podgląd 3D • Karta / BLIK / P24', cx, logoY + logoSize + 185);
+
+        // Pulsujący złoty przycisk CTA
+        const pulse = 1 + Math.sin(lt * 7) * 0.03;
+        const btnW = 680 * pulse;
+        const btnH = 116 * pulse;
+        const btnX = cx - btnW / 2;
+        const btnY = logoY + logoSize + 250;
+
+        const btnGrad = ctx.createLinearGradient(btnX, btnY, btnX + btnW, btnY + btnH);
+        btnGrad.addColorStop(0, '#f4d678');
+        btnGrad.addColorStop(0.5, '#d4af37');
+        btnGrad.addColorStop(1, '#b58d22');
+        ctx.fillStyle = btnGrad;
+        drawRoundedRect(btnX, btnY, btnW, btnH, 58);
+        ctx.fill();
+
+        ctx.fillStyle = '#110e06';
+        ctx.font = '900 40px Roboto, sans-serif';
+        ctx.fillText('WYCEŃ ONLINE • LINK W BIO', cx, btnY + btnH / 2 + 14);
+
+        ctx.restore();
+      }
+
+      // Pasek postępu na dole
+      ctx.fillStyle = 'rgba(212, 175, 55, 0.2)';
+      ctx.fillRect(60, H - 56, W - 120, 6);
+      ctx.fillStyle = '#d4af37';
+      ctx.fillRect(60, H - 56, (W - 120) * (t / DURATION), 6);
+    }
+
+    function loop(now) {
+      const elapsed = ((now - startTime) / 1000) % DURATION;
+      renderFrame(elapsed);
+      requestAnimationFrame(loop);
+    }
+    requestAnimationFrame(loop);
+
+    // Przełączanie formatów
+    document.getElementById('btn-reels').addEventListener('click', () => {
+      mode = 'reels';
+      canvas.width = 1080;
+      canvas.height = 1920;
+      canvas.style.width = '340px';
+      canvas.style.height = '604px';
+      document.getElementById('btn-reels').classList.add('active');
+      document.getElementById('btn-square').classList.remove('active');
+      startTime = performance.now();
+    });
+
+    document.getElementById('btn-square').addEventListener('click', () => {
+      mode = 'square';
+      canvas.width = 1080;
+      canvas.height = 1080;
+      canvas.style.width = '360px';
+      canvas.style.height = '360px';
+      document.getElementById('btn-square').classList.add('active');
+      document.getElementById('btn-reels').classList.remove('active');
+      startTime = performance.now();
+    });
+
+    document.getElementById('btn-restart').addEventListener('click', () => {
+      startTime = performance.now();
+    });
+
+    // Nagrywanie i pobieranie wideo (60 FPS)
+    document.getElementById('btn-record').addEventListener('click', () => {
+      if (isRecording) return;
+      if (!canvas.captureStream || typeof MediaRecorder === 'undefined') {
+        statusBar.textContent = 'Twoja przeglądarka nie obsługuje nagrywania Canvas — użyj Chrome lub Edge.';
+        return;
+      }
+
+      isRecording = true;
+      const btn = document.getElementById('btn-record');
+      btn.disabled = true;
+      startTime = performance.now();
+
+      const stream = canvas.captureStream(60);
+      const mimeTypes = ['video/mp4;codecs=avc1', 'video/webm;codecs=vp9', 'video/webm'];
+      const chosenMime = mimeTypes.find(m => MediaRecorder.isTypeSupported(m)) || 'video/webm';
+      const ext = chosenMime.includes('mp4') ? 'mp4' : 'webm';
+
+      const recorder = new MediaRecorder(stream, {
+        mimeType: chosenMime,
+        videoBitsPerSecond: 8_000_000
+      });
+      const chunks = [];
+      recorder.ondataavailable = (e) => { if (e.data.size > 0) chunks.push(e.data); };
+      recorder.onstop = () => {
+        const blob = new Blob(chunks, { type: chosenMime });
+        const url = URL.createObjectURL(blob);
+        const a = document.createElement('a');
+        a.href = url;
+        a.download = `mmk-druk3d-instagram-${mode}.${ext}`;
+        a.click();
+        setTimeout(() => URL.revokeObjectURL(url), 5000);
+        isRecording = false;
+        btn.disabled = false;
+        statusBar.textContent = `✅ Gotowe! Pobrano plik mmk-druk3d-instagram-${mode}.${ext}`;
+      };
+
+      recorder.start();
+      statusBar.textContent = '🔴 Nagrywanie 12-sekundowej animacji w 60 FPS...';
+      setTimeout(() => recorder.stop(), DURATION * 1000);
+    });
+
+    // Kopiowanie opisu i hashtagów
+    document.getElementById('btn-copy').addEventListener('click', async () => {
+      const text = document.getElementById('ig-caption').value;
+      await navigator.clipboard.writeText(text);
+      const btn = document.getElementById('btn-copy');
+      btn.textContent = '✅ Skopiowano opis i hashtagi!';
+      setTimeout(() => { btn.textContent = '📋 Kopiuj opis i hashtagi'; }, 2500);
+    });
+  </script>
+</body>
+</html>
