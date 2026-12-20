@@ -2250,3 +2250,190 @@ button.step {
     grid-template-columns: 1fr;
   }
 }
+
+/* ========================================================
+   WCAG 2.1 AA/AAA — UŁATWIENIA DOSTĘPU
+   (gov.pl/web/dostepnosc-cyfrowa/wcag-21-w-skrocie)
+   ======================================================== */
+
+/* 2.4.1 Skip link — widoczny po fokusie klawiatury */
+.skip-link {
+  position: absolute;
+  top: -120px;
+  left: 16px;
+  z-index: 10001;
+  background-color: #d4af37;
+  color: #0b0b0d;
+  padding: 12px 20px;
+  border-radius: var(--md-sys-shape-corner-full);
+  font-weight: 700;
+  text-decoration: none;
+  box-shadow: var(--md-sys-elevation-3);
+  transition: top 0.15s ease;
+}
+
+.skip-link:focus {
+  top: 14px;
+  outline: 3px solid #ffffff;
+  outline-offset: 2px;
+}
+
+/* Pasek Ułatwień Dostępu WCAG 2.1 */
+.wcag-bar {
+  background-color: #070709;
+  border-bottom: 1px solid rgba(212, 175, 55, 0.22);
+  padding: 6px 0;
+  font-size: 0.8rem;
+}
+
+.wcag-bar__inner {
+  display: flex;
+  align-items: center;
+  justify-content: flex-end;
+  flex-wrap: wrap;
+  gap: 10px;
+}
+
+.wcag-bar__label {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  color: var(--md-sys-color-on-surface-variant);
+  font-weight: 500;
+}
+
+.wcag-bar__controls {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 6px;
+}
+
+.wcag-btn {
+  background-color: #161519;
+  color: var(--md-sys-color-on-surface);
+  border: 1px solid rgba(212, 175, 55, 0.35);
+  border-radius: 6px;
+  padding: 4px 10px;
+  min-height: 30px;
+  font-family: inherit;
+  font-size: 0.78rem;
+  font-weight: 700;
+  cursor: pointer;
+  transition: all 0.15s ease;
+}
+
+.wcag-btn:hover {
+  border-color: var(--md-sys-color-primary);
+  color: var(--md-sys-color-on-primary-container);
+}
+
+.wcag-btn[aria-pressed="true"] {
+  background-color: var(--md-sys-color-primary);
+  color: var(--md-sys-color-on-primary);
+  border-color: var(--md-sys-color-primary);
+}
+
+/* 2.4.7 Wyraźny fokus klawiatury na wszystkich elementach interaktywnych */
+a:focus-visible,
+button:focus-visible,
+input:focus-visible,
+select:focus-visible,
+textarea:focus-visible,
+.dropzone:focus-visible,
+.option-card:focus-visible,
+.color-item:focus-visible,
+.tooltip-trigger:focus-visible {
+  outline: 3px solid #f5dc8c !important;
+  outline-offset: 3px;
+}
+
+/* Tooltip dostępny również z klawiatury (focus-visible) */
+.tooltip-trigger:focus-visible::after {
+  content: attr(data-tooltip);
+  position: absolute;
+  bottom: calc(100% + 8px);
+  left: 50%;
+  transform: translateX(-50%);
+  background-color: var(--md-sys-color-on-surface);
+  color: var(--md-sys-color-surface);
+  padding: 8px 14px;
+  border-radius: var(--md-sys-shape-corner-sm);
+  font-size: 0.8rem;
+  font-weight: 400;
+  line-height: 1.4;
+  width: 250px;
+  z-index: 1000;
+  box-shadow: var(--md-sys-elevation-3);
+  pointer-events: none;
+}
+
+/* 1.4.4 Skalowanie tekstu */
+html.wcag-font-lg { font-size: 115%; }
+html.wcag-font-xl { font-size: 130%; }
+
+/* Podkreślenie wszystkich linków */
+html.wcag-underline-links a {
+  text-decoration: underline !important;
+  text-underline-offset: 3px;
+}
+
+/* 1.4.3 & 1.4.6 Tryb wysokiego kontrastu (WCAG AAA — czysta czerń #000 + żółty #ff0 + biel #fff) */
+html.wcag-high-contrast {
+  --md-sys-color-primary: #ffff00;
+  --md-sys-color-on-primary: #000000;
+  --md-sys-color-primary-container: #000000;
+  --md-sys-color-on-primary-container: #ffff00;
+  --md-sys-color-secondary: #ffff00;
+  --md-sys-color-secondary-container: #000000;
+  --md-sys-color-on-secondary-container: #ffff00;
+  --md-sys-color-surface: #000000;
+  --md-sys-color-on-surface: #ffffff;
+  --md-sys-color-surface-variant: #ffff00;
+  --md-sys-color-on-surface-variant: #ffffff;
+  --md-sys-color-surface-container-lowest: #000000;
+  --md-sys-color-surface-container-low: #000000;
+  --md-sys-color-surface-container: #000000;
+  --md-sys-color-surface-container-high: #000000;
+  --md-sys-color-outline: #ffff00;
+  --md-sys-color-outline-variant: #ffff00;
+}
+
+html.wcag-high-contrast body,
+html.wcag-high-contrast .header,
+html.wcag-high-contrast .hero,
+html.wcag-high-contrast .card,
+html.wcag-high-contrast .wcag-bar {
+  background: #000000 !important;
+  color: #ffffff !important;
+}
+
+html.wcag-high-contrast .card,
+html.wcag-high-contrast .hero,
+html.wcag-high-contrast .option-card,
+html.wcag-high-contrast .blog-card,
+html.wcag-high-contrast .faq-item,
+html.wcag-high-contrast .trust-badge {
+  border: 2px solid #ffff00 !important;
+}
+
+html.wcag-high-contrast .btn-primary,
+html.wcag-high-contrast .btn-success {
+  background: #ffff00 !important;
+  color: #000000 !important;
+  border: 2px solid #ffffff !important;
+}
+
+html.wcag-high-contrast a {
+  color: #ffff00 !important;
+}
+
+/* 2.3.3 Ograniczenie ruchu (prefers-reduced-motion) */
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+    scroll-behavior: auto !important;
+  }
+}

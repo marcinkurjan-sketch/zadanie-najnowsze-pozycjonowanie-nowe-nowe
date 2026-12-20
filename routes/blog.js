@@ -64,10 +64,30 @@ function renderLayout({ title, description, canonicalUrl, ogType = 'website', pr
   <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Roboto:wght@400;500;700&family=Material+Symbols+Outlined:opsz,wght,FILL,GRAD@24,400,0,0&display=swap" media="print" onload="this.media='all'">
   <noscript><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Roboto:wght@400;500;700&family=Material+Symbols+Outlined:opsz,wght,FILL,GRAD@24,400,0,0&display=swap"></noscript>
 
-  <link rel="stylesheet" href="/css/style.css">
+  <link rel="stylesheet" href="/css/style.css?v=wcag21">
   ${jsonLdTag}
 </head>
 <body>
+
+  <!-- ===================== WCAG 2.1 SKIP LINK (2.4.1) ===================== -->
+  <a href="#main-content" class="skip-link">Przejdź do głównej treści</a>
+
+  <!-- ===================== WCAG 2.1 PASEK UŁATWIEŃ DOSTĘPU ===================== -->
+  <div class="wcag-bar" role="region" aria-label="Ułatwienia dostępu WCAG 2.1">
+    <div class="container wcag-bar__inner">
+      <span class="wcag-bar__label">
+        <span class="material-symbols-outlined" style="font-size: 16px;" aria-hidden="true">accessibility_new</span>
+        <span>Dostępność WCAG 2.1:</span>
+      </span>
+      <div class="wcag-bar__controls">
+        <button type="button" class="wcag-btn" id="wcag-font-normal" aria-pressed="true" title="Domyślny rozmiar tekstu">A</button>
+        <button type="button" class="wcag-btn" id="wcag-font-lg" aria-pressed="false" title="Powiększ tekst (115%)">A+</button>
+        <button type="button" class="wcag-btn" id="wcag-font-xl" aria-pressed="false" title="Duży tekst (130%)">A++</button>
+        <button type="button" class="wcag-btn" id="wcag-contrast" aria-pressed="false" title="Przełącz tryb wysokiego kontrastu (czarno-żółty)">Wysoki kontrast</button>
+        <button type="button" class="wcag-btn" id="wcag-links" aria-pressed="false" title="Podkreśl wszystkie linki">Podkreśl linki</button>
+      </div>
+    </div>
+  </div>
 
   <!-- ===================== M3 TOP APP BAR ===================== -->
   <header class="header">
@@ -94,7 +114,7 @@ function renderLayout({ title, description, canonicalUrl, ogType = 'website', pr
     </div>
   </header>
 
-  <main class="main">
+  <main class="main" id="main-content" tabindex="-1">
     <div class="container">
       ${bodyHtml}
     </div>
@@ -114,6 +134,7 @@ function renderLayout({ title, description, canonicalUrl, ogType = 'website', pr
     </div>
   </footer>
 
+  <script defer src="/js/wcag.js"></script>
 </body>
 </html>`;
 }

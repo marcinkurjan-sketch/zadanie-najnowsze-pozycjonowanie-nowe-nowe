@@ -23,7 +23,7 @@
   <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Roboto:wght@400;500;700&family=Material+Symbols+Outlined:opsz,wght,FILL,GRAD@24,400,0,0&display=swap" media="print" onload="this.media='all'">
   <noscript><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Roboto:wght@400;500;700&family=Material+Symbols+Outlined:opsz,wght,FILL,GRAD@24,400,0,0&display=swap"></noscript>
   
-  <link rel="stylesheet" href="/css/style.css">
+  <link rel="stylesheet" href="/css/style.css?v=wcag21">
   <script type="application/ld+json">
   {
     "@context": "https://schema.org",
@@ -46,6 +46,26 @@
   </script>
 </head>
 <body>
+
+  <!-- ===================== WCAG 2.1 SKIP LINK (2.4.1) ===================== -->
+  <a href="#main-content" class="skip-link">Przejdź do głównej treści</a>
+
+  <!-- ===================== WCAG 2.1 PASEK UŁATWIEŃ DOSTĘPU ===================== -->
+  <div class="wcag-bar" role="region" aria-label="Ułatwienia dostępu WCAG 2.1">
+    <div class="container wcag-bar__inner">
+      <span class="wcag-bar__label">
+        <span class="material-symbols-outlined" style="font-size: 16px;" aria-hidden="true">accessibility_new</span>
+        <span>Dostępność WCAG 2.1:</span>
+      </span>
+      <div class="wcag-bar__controls">
+        <button type="button" class="wcag-btn" id="wcag-font-normal" aria-pressed="true" title="Domyślny rozmiar tekstu">A</button>
+        <button type="button" class="wcag-btn" id="wcag-font-lg" aria-pressed="false" title="Powiększ tekst (115%)">A+</button>
+        <button type="button" class="wcag-btn" id="wcag-font-xl" aria-pressed="false" title="Duży tekst (130%)">A++</button>
+        <button type="button" class="wcag-btn" id="wcag-contrast" aria-pressed="false" title="Przełącz tryb wysokiego kontrastu (czarno-żółty)">Wysoki kontrast</button>
+        <button type="button" class="wcag-btn" id="wcag-links" aria-pressed="false" title="Podkreśl wszystkie linki">Podkreśl linki</button>
+      </div>
+    </div>
+  </div>
 
   <!-- ===================== M3 TOP APP BAR ===================== -->
   <header class="header">
@@ -73,7 +93,7 @@
   </header>
 
   <!-- ===================== MAIN WORKFLOW ===================== -->
-  <main class="main">
+  <main class="main" id="main-content" tabindex="-1">
     <div class="container">
 
       <!-- ===================== BREADCRUMBS ===================== -->
@@ -163,13 +183,14 @@
             Prześlij swój model 3D
           </h2>
 
-          <div class="dropzone" id="dropzone">
-            <div class="dropzone__icon-container">
+          <div class="dropzone" id="dropzone" role="button" tabindex="0" aria-label="Prześlij plik modelu 3D w formacie STL, OBJ, 3MF lub STEP. Naciśnij Enter lub Spację, aby wybrać plik z dysku.">
+            <div class="dropzone__icon-container" aria-hidden="true">
               <span class="material-symbols-outlined">upload_file</span>
             </div>
             <div class="dropzone__text">Przeciągnij plik tutaj lub kliknij, aby wybrać z dysku</div>
             <div class="dropzone__hint">Obsługiwane formaty CAD/3D: STL, OBJ, 3MF, STEP • Maks. 100 MB</div>
             <input type="file" class="dropzone__input" id="file-input" 
+                   aria-label="Wybierz plik modelu 3D"
                    accept=".stl,.obj,.3mf,.step,.stp,.iges,.igs">
           </div>
 
@@ -291,24 +312,24 @@
 
           <!-- Wypełnienie -->
           <div class="form-group">
-            <label class="form-label">
+            <span class="form-label" id="infill-label">
               Wypełnienie wnętrza (infill)
-              <span class="tooltip-trigger" data-tooltip="Gęstość wewnętrznej kratownicy modelu. 20% to optymalny standard do większości zastosowań.">?</span>
-            </label>
-            <div class="options-grid" id="infill-options">
-              <div class="option-card" data-infill="10">
+              <span class="tooltip-trigger" tabindex="0" role="note" aria-label="Gęstość wewnętrznej kratownicy modelu. 20% to optymalny standard do większości zastosowań." data-tooltip="Gęstość wewnętrznej kratownicy modelu. 20% to optymalny standard do większości zastosowań.">?</span>
+            </span>
+            <div class="options-grid" id="infill-options" role="radiogroup" aria-labelledby="infill-label">
+              <div class="option-card" data-infill="10" role="radio" tabindex="0" aria-checked="false">
                 <div class="option-card__title">🪶 10% - Lekki</div>
                 <div class="option-card__desc">Elementy dekoracyjne, figurki, minimalna waga</div>
               </div>
-              <div class="option-card selected" data-infill="20">
+              <div class="option-card selected" data-infill="20" role="radio" tabindex="0" aria-checked="true">
                 <div class="option-card__title">⚙️ 20% - Standardowy</div>
                 <div class="option-card__desc">Optymalny balans lekkości i sztywności (zalecany)</div>
               </div>
-              <div class="option-card" data-infill="50">
+              <div class="option-card" data-infill="50" role="radio" tabindex="0" aria-checked="false">
                 <div class="option-card__title">🛡️ 50% - Mocny</div>
                 <div class="option-card__desc">Uchwyty, obudowy, części mechaniczne użytkowe</div>
               </div>
-              <div class="option-card" data-infill="100">
+              <div class="option-card" data-infill="100" role="radio" tabindex="0" aria-checked="false">
                 <div class="option-card__title">💎 100% - Pełny</div>
                 <div class="option-card__desc">Lita bryła, maksymalna odporność na ściskanie</div>
               </div>
@@ -317,24 +338,24 @@
 
           <!-- Materiał -->
           <div class="form-group" style="margin-top: 28px;">
-            <label class="form-label">
+            <span class="form-label" id="material-label">
               Materiał filamentu
-              <span class="tooltip-trigger" data-tooltip="PLA to tworzywo uniwersalne. PETG jest odporniejsze na chemię i wilgoć. ABS na wyższe temperatury. TPU jest elastyczne jak guma.">?</span>
-            </label>
-            <div class="options-grid" id="material-options">
-              <div class="option-card selected" data-material="PLA" data-density="1.24">
+              <span class="tooltip-trigger" tabindex="0" role="note" aria-label="PLA to tworzywo uniwersalne. PETG jest odporniejsze na chemię i wilgoć. ABS na wyższe temperatury. TPU jest elastyczne jak guma." data-tooltip="PLA to tworzywo uniwersalne. PETG jest odporniejsze na chemię i wilgoć. ABS na wyższe temperatury. TPU jest elastyczne jak guma.">?</span>
+            </span>
+            <div class="options-grid" id="material-options" role="radiogroup" aria-labelledby="material-label">
+              <div class="option-card selected" data-material="PLA" data-density="1.24" role="radio" tabindex="0" aria-checked="true">
                 <div class="option-card__title">PLA • 100 zł/100g</div>
                 <div class="option-card__desc">Standardowy, gładki, biodegradowalny (baza)</div>
               </div>
-              <div class="option-card" data-material="PETG" data-density="1.27">
+              <div class="option-card" data-material="PETG" data-density="1.27" role="radio" tabindex="0" aria-checked="false">
                 <div class="option-card__title">PETG • 115 zł/100g</div>
                 <div class="option-card__desc">Odporny na czynniki atmosferyczne, wodę i chemię</div>
               </div>
-              <div class="option-card" data-material="ABS" data-density="1.04">
+              <div class="option-card" data-material="ABS" data-density="1.04" role="radio" tabindex="0" aria-checked="false">
                 <div class="option-card__title">ABS • 130 zł/100g</div>
                 <div class="option-card__desc">Odporny termicznie (do 95°C), części techniczne</div>
               </div>
-              <div class="option-card" data-material="TPU" data-density="1.21">
+              <div class="option-card" data-material="TPU" data-density="1.21" role="radio" tabindex="0" aria-checked="false">
                 <div class="option-card__title">TPU • 160 zł/100g</div>
                 <div class="option-card__desc">Elastyczny jak guma, uszczelki, amortyzacja</div>
               </div>
@@ -343,49 +364,49 @@
 
           <!-- Kolor z natychmiastowym podglądem na 3D -->
           <div class="form-group" style="margin-top: 28px;">
-            <label class="form-label">
+            <span class="form-label" id="color-label">
               Kolor filamentu
-              <span class="tooltip-trigger" data-tooltip="Wybrany kolor zostanie natychmiast odwzorowany na modelu w podglądzie 3D">?</span>
-            </label>
-            <div class="color-options" id="color-options">
-              <div class="color-item" data-color="Biały" data-hex="#ffffff">
-                <div class="color-option selected" data-color="Biały" style="background: #ffffff;" title="Biały"></div>
+              <span class="tooltip-trigger" tabindex="0" role="note" aria-label="Wybrany kolor zostanie natychmiast odwzorowany na modelu w podglądzie 3D" data-tooltip="Wybrany kolor zostanie natychmiast odwzorowany na modelu w podglądzie 3D">?</span>
+            </span>
+            <div class="color-options" id="color-options" role="radiogroup" aria-labelledby="color-label">
+              <div class="color-item" data-color="Biały" data-hex="#ffffff" role="radio" tabindex="0" aria-checked="true" aria-label="Kolor: Biały">
+                <div class="color-option selected" data-color="Biały" style="background: #ffffff;" aria-hidden="true"></div>
                 <span class="color-name">Biały</span>
               </div>
-              <div class="color-item" data-color="Czarny" data-hex="#1a1a1a">
-                <div class="color-option" data-color="Czarny" style="background: #1a1a1a;" title="Czarny"></div>
+              <div class="color-item" data-color="Czarny" data-hex="#1a1a1a" role="radio" tabindex="0" aria-checked="false" aria-label="Kolor: Czarny">
+                <div class="color-option" data-color="Czarny" style="background: #1a1a1a;" aria-hidden="true"></div>
                 <span class="color-name">Czarny</span>
               </div>
-              <div class="color-item" data-color="Szary" data-hex="#808080">
-                <div class="color-option" data-color="Szary" style="background: #808080;" title="Szary"></div>
+              <div class="color-item" data-color="Szary" data-hex="#808080" role="radio" tabindex="0" aria-checked="false" aria-label="Kolor: Szary">
+                <div class="color-option" data-color="Szary" style="background: #808080;" aria-hidden="true"></div>
                 <span class="color-name">Szary</span>
               </div>
-              <div class="color-item" data-color="Czerwony" data-hex="#e53e3e">
-                <div class="color-option" data-color="Czerwony" style="background: #e53e3e;" title="Czerwony"></div>
+              <div class="color-item" data-color="Czerwony" data-hex="#e53e3e" role="radio" tabindex="0" aria-checked="false" aria-label="Kolor: Czerwony">
+                <div class="color-option" data-color="Czerwony" style="background: #e53e3e;" aria-hidden="true"></div>
                 <span class="color-name">Czerwony</span>
               </div>
-              <div class="color-item" data-color="Niebieski" data-hex="#3182ce">
-                <div class="color-option" data-color="Niebieski" style="background: #3182ce;" title="Niebieski"></div>
+              <div class="color-item" data-color="Niebieski" data-hex="#3182ce" role="radio" tabindex="0" aria-checked="false" aria-label="Kolor: Niebieski">
+                <div class="color-option" data-color="Niebieski" style="background: #3182ce;" aria-hidden="true"></div>
                 <span class="color-name">Niebieski</span>
               </div>
-              <div class="color-item" data-color="Zielony" data-hex="#38a169">
-                <div class="color-option" data-color="Zielony" style="background: #38a169;" title="Zielony"></div>
+              <div class="color-item" data-color="Zielony" data-hex="#38a169" role="radio" tabindex="0" aria-checked="false" aria-label="Kolor: Zielony">
+                <div class="color-option" data-color="Zielony" style="background: #38a169;" aria-hidden="true"></div>
                 <span class="color-name">Zielony</span>
               </div>
-              <div class="color-item" data-color="Żółty" data-hex="#ecc94b">
-                <div class="color-option" data-color="Żółty" style="background: #ecc94b;" title="Żółty"></div>
+              <div class="color-item" data-color="Żółty" data-hex="#ecc94b" role="radio" tabindex="0" aria-checked="false" aria-label="Kolor: Żółty">
+                <div class="color-option" data-color="Żółty" style="background: #ecc94b;" aria-hidden="true"></div>
                 <span class="color-name">Żółty</span>
               </div>
-              <div class="color-item" data-color="Pomarańczowy" data-hex="#ed8936">
-                <div class="color-option" data-color="Pomarańczowy" style="background: #ed8936;" title="Pomarańczowy"></div>
+              <div class="color-item" data-color="Pomarańczowy" data-hex="#ed8936" role="radio" tabindex="0" aria-checked="false" aria-label="Kolor: Pomarańczowy">
+                <div class="color-option" data-color="Pomarańczowy" style="background: #ed8936;" aria-hidden="true"></div>
                 <span class="color-name">Pomarańcz</span>
               </div>
-              <div class="color-item" data-color="Fioletowy" data-hex="#805ad5">
-                <div class="color-option" data-color="Fioletowy" style="background: #805ad5;" title="Fioletowy"></div>
+              <div class="color-item" data-color="Fioletowy" data-hex="#805ad5" role="radio" tabindex="0" aria-checked="false" aria-label="Kolor: Fioletowy">
+                <div class="color-option" data-color="Fioletowy" style="background: #805ad5;" aria-hidden="true"></div>
                 <span class="color-name">Fiolet</span>
               </div>
-              <div class="color-item" data-color="Różowy" data-hex="#ed64a6">
-                <div class="color-option" data-color="Różowy" style="background: #ed64a6;" title="Różowy"></div>
+              <div class="color-item" data-color="Różowy" data-hex="#ed64a6" role="radio" tabindex="0" aria-checked="false" aria-label="Kolor: Różowy">
+                <div class="color-option" data-color="Różowy" style="background: #ed64a6;" aria-hidden="true"></div>
                 <span class="color-name">Różowy</span>
               </div>
             </div>
@@ -393,20 +414,20 @@
 
           <!-- Wysokość warstwy -->
           <div class="form-group" style="margin-top: 28px;">
-            <label class="form-label">
+            <span class="form-label" id="layer-label">
               Jakość wykończenia (wysokość warstwy)
-              <span class="tooltip-trigger" data-tooltip="Wpływa na gładkość powierzchni modelu. 0.2mm to złoty środek między jakością a czasem druku.">?</span>
-            </label>
-            <div class="options-grid" id="layer-options">
-              <div class="option-card" data-layer="0.1">
+              <span class="tooltip-trigger" tabindex="0" role="note" aria-label="Wpływa na gładkość powierzchni modelu. 0.2mm to złoty środek między jakością a czasem druku." data-tooltip="Wpływa na gładkość powierzchni modelu. 0.2mm to złoty środek między jakością a czasem druku.">?</span>
+            </span>
+            <div class="options-grid" id="layer-options" role="radiogroup" aria-labelledby="layer-label">
+              <div class="option-card" data-layer="0.1" role="radio" tabindex="0" aria-checked="false">
                 <div class="option-card__title">✨ 0.1 mm - Ultra Detail</div>
                 <div class="option-card__desc">Praktycznie niewidoczne warstwy, najwyższa precyzja</div>
               </div>
-              <div class="option-card selected" data-layer="0.2">
+              <div class="option-card selected" data-layer="0.2" role="radio" tabindex="0" aria-checked="true">
                 <div class="option-card__title">👌 0.2 mm - Standard</div>
                 <div class="option-card__desc">Doskonały balans gładkości i czasu (zalecany)</div>
               </div>
-              <div class="option-card" data-layer="0.3">
+              <div class="option-card" data-layer="0.3" role="radio" tabindex="0" aria-checked="false">
                 <div class="option-card__title">⚡ 0.3 mm - Draft</div>
                 <div class="option-card__desc">Wyraźniejsze warstwy, szybkie prototypowanie</div>
               </div>
@@ -422,7 +443,7 @@
             </span>
             Kalkulacja kosztów na żywo
           </h2>
-          <div class="price-summary">
+          <div class="price-summary" aria-live="polite" aria-atomic="true">
             <div class="price-row">
               <span>Szacowana waga wydruku</span>
               <span class="price-value" id="est-weight">- g</span>
@@ -483,19 +504,19 @@
 
           <div class="form-grid">
             <div class="form-group">
-              <label class="form-label" for="customer-name">Imię i nazwisko <span class="required">*</span></label>
-              <input type="text" class="form-input" id="customer-name" placeholder="Jan Kowalski" required>
-              <div class="field-error-msg" id="err-customer-name">Wprowadź imię i nazwisko (min. 3 znaki).</div>
+              <label class="form-label" for="customer-name">Imię i nazwisko <span class="required" aria-hidden="true">*</span></label>
+              <input type="text" class="form-input" id="customer-name" autocomplete="name" placeholder="Jan Kowalski" required aria-required="true" aria-describedby="err-customer-name">
+              <div class="field-error-msg" id="err-customer-name" role="alert">Wprowadź imię i nazwisko (min. 3 znaki).</div>
             </div>
             <div class="form-group">
-              <label class="form-label" for="customer-email">Adres e-mail <span class="required">*</span></label>
-              <input type="email" class="form-input" id="customer-email" placeholder="jan.kowalski@example.com" required>
-              <div class="field-error-msg" id="err-customer-email">Wprowadź poprawny adres e-mail (np. jan@domena.pl).</div>
+              <label class="form-label" for="customer-email">Adres e-mail <span class="required" aria-hidden="true">*</span></label>
+              <input type="email" class="form-input" id="customer-email" autocomplete="email" placeholder="jan.kowalski@example.com" required aria-required="true" aria-describedby="err-customer-email">
+              <div class="field-error-msg" id="err-customer-email" role="alert">Wprowadź poprawny adres e-mail (np. jan@domena.pl).</div>
             </div>
             <div class="form-group">
               <label class="form-label" for="customer-phone">Numer telefonu (do powiadomień SMS InPost)</label>
-              <input type="tel" class="form-input" id="customer-phone" placeholder="+48 123 456 789">
-              <div class="field-error-msg" id="err-customer-phone">Wprowadź poprawny numer telefonu.</div>
+              <input type="tel" class="form-input" id="customer-phone" autocomplete="tel" placeholder="+48 123 456 789" aria-describedby="err-customer-phone">
+              <div class="field-error-msg" id="err-customer-phone" role="alert">Wprowadź poprawny numer telefonu.</div>
             </div>
           </div>
 
@@ -606,7 +627,7 @@
         </div>
 
         <div class="card">
-          <div class="price-summary">
+          <div class="price-summary" aria-live="polite" aria-atomic="true">
             <div class="price-row">
               <span>Koszt materiału</span>
               <span class="price-value" id="sum-material-cost">- zł</span>
@@ -861,8 +882,8 @@
     </div>
   </div>
 
-  <!-- M3 Snackbars (Toast Notifications) -->
-  <div id="toast-container"></div>
+  <!-- M3 Snackbars (Toast Notifications — ARIA live region WCAG 4.1.3) -->
+  <div id="toast-container" role="status" aria-live="polite" aria-atomic="true"></div>
 
   <!-- M3 Footer -->
   <footer class="footer">
@@ -881,6 +902,7 @@
   </footer>
 
   <!-- Scripts (lekkie skrypty aplikacji; Three.js, Stripe i InPost ładowane są na żądanie dopiero przy użyciu) -->
+  <script defer src="/js/wcag.js"></script>
   <script defer src="/js/stl-parser.js"></script>
   <script defer src="/js/app.js"></script>
 </body>

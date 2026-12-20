@@ -118,6 +118,12 @@
 
     fileInput.addEventListener('click', (e) => e.stopPropagation());
     dropzone.addEventListener('click', () => fileInput.click());
+    dropzone.addEventListener('keydown', (e) => {
+      if (e.key === 'Enter' || e.key === ' ') {
+        e.preventDefault();
+        fileInput.click();
+      }
+    });
     
     dropzone.addEventListener('dragover', (e) => {
       e.preventDefault();
@@ -440,13 +446,27 @@
     });
   }
 
-  // === Opcje wydruku i presety (#7 Efficiency & #2 Real world match) ===
+  // === Opcje wydruku i presety (#7 Efficiency & WCAG 2.1 keyboard/radio) ===
+  function bindRadioActivation(el, handler) {
+    el.addEventListener('click', handler);
+    el.addEventListener('keydown', (e) => {
+      if (e.key === 'Enter' || e.key === ' ') {
+        e.preventDefault();
+        handler();
+      }
+    });
+  }
+
   function initOptions() {
     // Infill
     document.querySelectorAll('#infill-options .option-card').forEach(card => {
-      card.addEventListener('click', () => {
-        document.querySelectorAll('#infill-options .option-card').forEach(c => c.classList.remove('selected'));
+      bindRadioActivation(card, () => {
+        document.querySelectorAll('#infill-options .option-card').forEach(c => {
+          c.classList.remove('selected');
+          c.setAttribute('aria-checked', 'false');
+        });
         card.classList.add('selected');
+        card.setAttribute('aria-checked', 'true');
         state.infill = parseInt(card.dataset.infill);
         updatePrice();
       });
@@ -454,9 +474,13 @@
 
     // Material
     document.querySelectorAll('#material-options .option-card').forEach(card => {
-      card.addEventListener('click', () => {
-        document.querySelectorAll('#material-options .option-card').forEach(c => c.classList.remove('selected'));
+      bindRadioActivation(card, () => {
+        document.querySelectorAll('#material-options .option-card').forEach(c => {
+          c.classList.remove('selected');
+          c.setAttribute('aria-checked', 'false');
+        });
         card.classList.add('selected');
+        card.setAttribute('aria-checked', 'true');
         state.material = card.dataset.material;
         state.materialDensity = parseFloat(card.dataset.density);
         updatePrice();
@@ -465,8 +489,10 @@
 
     // Color z natychmiastowym odzwierciedleniem na 3D (#2 Match system with real world)
     document.querySelectorAll('#color-options .color-item').forEach(item => {
-      item.addEventListener('click', () => {
+      bindRadioActivation(item, () => {
+        document.querySelectorAll('#color-options .color-item').forEach(i => i.setAttribute('aria-checked', 'false'));
         document.querySelectorAll('#color-options .color-option').forEach(o => o.classList.remove('selected'));
+        item.setAttribute('aria-checked', 'true');
         const opt = item.querySelector('.color-option');
         if (opt) opt.classList.add('selected');
         state.color = item.dataset.color;
@@ -482,9 +508,13 @@
 
     // Layer height
     document.querySelectorAll('#layer-options .option-card').forEach(card => {
-      card.addEventListener('click', () => {
-        document.querySelectorAll('#layer-options .option-card').forEach(c => c.classList.remove('selected'));
+      bindRadioActivation(card, () => {
+        document.querySelectorAll('#layer-options .option-card').forEach(c => {
+          c.classList.remove('selected');
+          c.setAttribute('aria-checked', 'false');
+        });
         card.classList.add('selected');
+        card.setAttribute('aria-checked', 'true');
         state.layerHeight = parseFloat(card.dataset.layer);
         updateMiniSummary();
       });
@@ -492,20 +522,20 @@
 
     // Preset zalecanych parametrów (#7 Flexibility and efficiency of use)
     document.getElementById('btn-apply-defaults')?.addEventListener('click', () => {
-      // Infill 20%
-      document.querySelectorAll('#infill-options .option-card').forEach(c => c.classList.remove('selected'));
-      document.querySelector('#infill-options .option-card[data-infill="20"]')?.classList.add('selected');
+      document.querySelectorAll('#infill-options .option-card').forEach(c => { c.classList.remove('selected'); c.setAttribute('aria-checked', 'false'); });
+      const defInfill = document.querySelector('#infill-options .option-card[data-infill="20"]');
+      if (defInfill) { defInfill.classList.add('selected'); defInfill.setAttribute('aria-checked', 'true'); }
       state.infill = 20;
 
-      // Materiał PLA
-      document.querySelectorAll('#material-options .option-card').forEach(c => c.classList.remove('selected'));
-      document.querySelector('#material-options .option-card[data-material="PLA"]')?.classList.add('selected');
+      document.querySelectorAll('#material-options .option-card').forEach(c => { c.classList.remove('selected'); c.setAttribute('aria-checked', 'false'); });
+      const defMat = document.querySelector('#material-options .option-card[data-material="PLA"]');
+      if (defMat) { defMat.classList.add('selected'); defMat.setAttribute('aria-checked', 'true'); }
       state.material = 'PLA';
       state.materialDensity = 1.24;
 
-      // Warstwa 0.2mm
-      document.querySelectorAll('#layer-options .option-card').forEach(c => c.classList.remove('selected'));
-      document.querySelector('#layer-options .option-card[data-layer="0.2"]')?.classList.add('selected');
+      document.querySelectorAll('#layer-options .option-card').forEach(c => { c.classList.remove('selected'); c.setAttribute('aria-checked', 'false'); });
+      const defLayer = document.querySelector('#layer-options .option-card[data-layer="0.2"]');
+      if (defLayer) { defLayer.classList.add('selected'); defLayer.setAttribute('aria-checked', 'true'); }
       state.layerHeight = 0.2;
 
       updatePrice();
@@ -581,13 +611,14 @@
     }
   }
 
-  // === Walidacja pól formularza (#5 Error Prevention & #9 Error Diagnostics) ===
+  // === Walidacja pól formularza (#5 Error Prevention & WCAG 3.3.1) ===
   function validateField(field) {
     if (field === 'name') {
       const el = document.getElementById('customer-name');
       const err = document.getElementById('err-customer-name');
       const valid = el.value.trim().length >= 3;
       el.classList.toggle('input-error', !valid);
+      el.setAttribute('aria-invalid', String(!valid));
       err.classList.toggle('visible', !valid);
       return valid;
     }
@@ -596,6 +627,7 @@
       const err = document.getElementById('err-customer-email');
       const valid = /^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(el.value.trim());
       el.classList.toggle('input-error', !valid);
+      el.setAttribute('aria-invalid', String(!valid));
       err.classList.toggle('visible', !valid);
       return valid;
     }
@@ -605,6 +637,7 @@
       const val = el.value.trim();
       const valid = val.length === 0 || /^[+0-9\s-]{9,15}$/.test(val);
       el.classList.toggle('input-error', !valid);
+      el.setAttribute('aria-invalid', String(!valid));
       err.classList.toggle('visible', !valid);
       return valid;
     }
@@ -694,11 +727,15 @@
     document.querySelectorAll('.section').forEach(s => s.classList.remove('active'));
     document.getElementById(`section-${step}`).classList.add('active');
     
-    // Aktualizuj kroki
+    // Aktualizuj kroki + aria-current="step" (WCAG 4.1.2)
     document.querySelectorAll('.step').forEach(s => {
       const stepNum = parseInt(s.dataset.step);
       s.classList.remove('active', 'completed');
-      if (stepNum === step) s.classList.add('active');
+      s.removeAttribute('aria-current');
+      if (stepNum === step) {
+        s.classList.add('active');
+        s.setAttribute('aria-current', 'step');
+      }
       if (stepNum < step) s.classList.add('completed');
     });
 
