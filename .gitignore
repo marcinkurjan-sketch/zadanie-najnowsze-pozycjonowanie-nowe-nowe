@@ -1,0 +1,19 @@
+# Sekrety i konfiguracja lokalna
+.env
+
+# Zależności
+node_modules/
+
+# Baza zamówień (dane klientów)
+data/*
+!data/.gitkeep
+!data/blog-posts.js
+
+# Pliki przesłane przez klientów
+public/uploads/*
+!public/uploads/.gitkeep
+
+# System
+.DS_Store
+*.log
+._*
