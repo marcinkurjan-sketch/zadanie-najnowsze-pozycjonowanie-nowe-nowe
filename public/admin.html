@@ -1,0 +1,586 @@
+<!DOCTYPE html>
+<html lang="pl">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Panel administratora | Druk3D Studio</title>
+  <meta name="robots" content="noindex, nofollow">
+  <link rel="icon" href="/favicon.svg" type="image/svg+xml">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Roboto:wght@300;400;500;700&family=Material+Symbols+Outlined:opsz,wght,FILL,GRAD@20..48,100..700,0..1,-50..200&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="/css/style.css">
+</head>
+<body>
+
+  <!-- Login -->
+  <div class="login-container" id="login-screen">
+    <div class="login-box">
+      <div class="header__logo-icon" style="margin: 0 auto 16px;">
+        <span class="material-symbols-outlined">lock</span>
+      </div>
+      <h2 style="font-weight: 700; margin-bottom: 6px;">Panel Zarządzania</h2>
+      <p style="color: var(--md-sys-color-on-surface-variant); margin-bottom: 24px; font-size: 0.9rem;">
+        Druk3D Studio • Wprowadź hasło administratora
+      </p>
+      <div class="form-group">
+        <input type="password" class="form-input" id="login-password" 
+               placeholder="Hasło administratora" autofocus>
+      </div>
+      <button class="btn btn-primary btn-block" id="btn-login" style="padding: 14px;">
+        <span class="material-symbols-outlined" style="font-size: 20px;">login</span>
+        <span>Zaloguj się</span>
+      </button>
+      <p id="login-error" style="color: var(--md-sys-color-error); margin-top: 14px; font-weight: 500; display: none;">
+        Nieprawidłowe hasło. Spróbuj ponownie.
+      </p>
+    </div>
+  </div>
+
+  <!-- Dashboard -->
+  <div id="dashboard-screen" style="display: none;">
+    
+    <!-- Header -->
+    <header class="header admin-header">
+      <div class="container header__inner">
+        <a href="/admin" class="header__logo">
+          <div class="header__logo-img-wrap">
+            <img src="/images/mmk-logo.jpg" alt="MMK – logo drukarki 3D" class="brand-logo-img" width="54" height="54">
+          </div>
+          <div>
+            <div class="header__title">MMK Panel Zarządzania</div>
+            <div class="header__subtitle">MMK Druk3D Studio • Panel Administratora</div>
+          </div>
+        </a>
+        <div style="display: flex; gap: 10px;">
+          <a href="/" class="btn btn-outline" style="border-radius: var(--md-sys-shape-corner-full);">
+            <span class="material-symbols-outlined" style="font-size: 18px;">storefront</span>
+            <span>Sklep</span>
+          </a>
+          <button class="btn btn-tonal" id="btn-logout" style="border-radius: var(--md-sys-shape-corner-full);">
+            <span class="material-symbols-outlined" style="font-size: 18px;">logout</span>
+            <span>Wyloguj</span>
+          </button>
+        </div>
+      </div>
+    </header>
+
+    <div class="admin-content" style="padding: 28px;">
+      <div class="container">
+        
+        <!-- Statystyki -->
+        <div class="stats-grid" id="stats-grid">
+          <div class="stat-card">
+            <div class="stat-card__value" id="stat-total">0</div>
+            <div class="stat-card__label">Wszystkie zamówienia</div>
+          </div>
+          <div class="stat-card">
+            <div class="stat-card__value" id="stat-new" style="color: var(--primary);">0</div>
+            <div class="stat-card__label">Nowe</div>
+          </div>
+          <div class="stat-card">
+            <div class="stat-card__value" id="stat-paid" style="color: var(--success);">0</div>
+            <div class="stat-card__label">Opłacone</div>
+          </div>
+          <div class="stat-card">
+            <div class="stat-card__value" id="stat-printing" style="color: var(--warning);">0</div>
+            <div class="stat-card__label">W druku</div>
+          </div>
+          <div class="stat-card">
+            <div class="stat-card__value" id="stat-shipped" style="color: #0d9488;">0</div>
+            <div class="stat-card__label">Wysłane</div>
+          </div>
+          <div class="stat-card">
+            <div class="stat-card__value" id="stat-revenue" style="color: var(--success);">0 zł</div>
+            <div class="stat-card__label">Przychód</div>
+          </div>
+        </div>
+
+        <!-- Toolbar -->
+        <div class="toolbar">
+          <input type="text" class="form-input" id="search-input" placeholder="Wyszukaj zamówienie (ID, klient)...">
+          <select class="form-select" id="filter-status">
+            <option value="all">Wszystkie statusy</option>
+            <option value="new">Nowe</option>
+            <option value="paid">Opłacone</option>
+            <option value="printing">W druku</option>
+            <option value="printed">Wydrukowane</option>
+            <option value="shipped">Wysłane</option>
+            <option value="delivered">Dostarczone</option>
+            <option value="cancelled">Anulowane</option>
+          </select>
+          <button class="btn btn-outline" id="btn-refresh">
+            <span class="material-symbols-outlined" style="font-size: 18px;">refresh</span>
+            <span>Odśwież</span>
+          </button>
+          <button class="btn btn-tonal" id="btn-export">
+            <span class="material-symbols-outlined" style="font-size: 18px;">download</span>
+            <span>Eksport CSV</span>
+          </button>
+        </div>
+
+        <!-- Tabela zamówień -->
+        <div style="overflow-x: auto;">
+          <table class="orders-table" id="orders-table">
+            <thead>
+              <tr>
+                <th>ID Zamówienia</th>
+                <th>Data</th>
+                <th>Klient</th>
+                <th>Plik</th>
+                <th>Waga</th>
+                <th>Kwota</th>
+                <th>Płatność</th>
+                <th>Status</th>
+                <th>Akcje</th>
+              </tr>
+            </thead>
+            <tbody id="orders-tbody">
+              <tr>
+                <td colspan="9" style="text-align: center; padding: 40px; color: var(--gray-400);">
+                  Ładowanie zamówień...
+                </td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+
+        <!-- Paginacja -->
+        <div style="display: flex; justify-content: center; gap: 8px; margin-top: 20px;" id="pagination">
+        </div>
+
+      </div>
+    </div>
+  </div>
+
+  <!-- Modal szczegółów zamówienia -->
+  <div class="modal-overlay" id="order-modal">
+    <div class="modal">
+      <div class="modal__header">
+        <h3 id="modal-title">Szczegóły zamówienia</h3>
+        <button class="modal__close" id="modal-close">✕</button>
+      </div>
+      <div class="modal__body" id="modal-body">
+        <!-- Wypełniane dynamicznie -->
+      </div>
+      <div class="modal__footer" id="modal-footer">
+        <!-- Przyciski akcji -->
+      </div>
+    </div>
+  </div>
+
+  <script>
+  (function() {
+    'use strict';
+
+    let currentPage = 1;
+    const perPage = 25;
+
+    // === Login ===
+    document.getElementById('btn-login').addEventListener('click', login);
+    document.getElementById('login-password').addEventListener('keypress', (e) => {
+      if (e.key === 'Enter') login();
+    });
+
+    async function login() {
+      const password = document.getElementById('login-password').value;
+      try {
+        const res = await fetch('/api/admin/login', {
+          method: 'POST',
+          headers: { 'Content-Type': 'application/json' },
+          body: JSON.stringify({ password })
+        });
+        if (res.ok) {
+          document.getElementById('login-screen').style.display = 'none';
+          document.getElementById('dashboard-screen').style.display = 'block';
+          loadStats();
+          loadOrders();
+        } else {
+          document.getElementById('login-error').style.display = 'block';
+        }
+      } catch(e) {
+        alert('Błąd połączenia z serwerem');
+      }
+    }
+
+    // Sprawdź sesję na start
+    fetch('/api/admin/check').then(res => {
+      if (res.ok) {
+        document.getElementById('login-screen').style.display = 'none';
+        document.getElementById('dashboard-screen').style.display = 'block';
+        loadStats();
+        loadOrders();
+      }
+    });
+
+    // === Logout ===
+    document.getElementById('btn-logout').addEventListener('click', async () => {
+      await fetch('/api/admin/logout', { method: 'POST' });
+      location.reload();
+    });
+
+    // === Statystyki ===
+    async function loadStats() {
+      try {
+        const res = await fetch('/api/admin/stats');
+        const stats = await res.json();
+        document.getElementById('stat-total').textContent = stats.total;
+        document.getElementById('stat-new').textContent = stats.new;
+        document.getElementById('stat-paid').textContent = stats.paid;
+        document.getElementById('stat-printing').textContent = stats.printing;
+        document.getElementById('stat-shipped').textContent = stats.shipped;
+        document.getElementById('stat-revenue').textContent = stats.revenue.toFixed(2) + ' zł';
+      } catch(e) {
+        console.error('Błąd ładowania statystyk:', e);
+      }
+    }
+
+    // === Lista zamówień ===
+    async function loadOrders() {
+      const search = document.getElementById('search-input').value;
+      const status = document.getElementById('filter-status').value;
+
+      try {
+        const params = new URLSearchParams({
+          page: currentPage,
+          limit: perPage,
+          status: status,
+          search: search
+        });
+
+        const res = await fetch(`/api/admin/orders?${params}`);
+        const data = await res.json();
+
+        renderOrders(data.orders);
+        renderPagination(data.pagination);
+      } catch(e) {
+        console.error('Błąd ładowania zamówień:', e);
+      }
+    }
+
+    function renderOrders(orders) {
+      const tbody = document.getElementById('orders-tbody');
+      
+      if (orders.length === 0) {
+        tbody.innerHTML = `
+          <tr><td colspan="9" style="text-align: center; padding: 40px; color: var(--gray-400);">
+            Brak zamówień
+          </td></tr>`;
+        return;
+      }
+
+      tbody.innerHTML = orders.map(o => `
+        <tr>
+          <td><strong>${o.order_id}</strong></td>
+          <td>${new Date(o.created_at).toLocaleDateString('pl-PL')}<br>
+              <small style="color:var(--gray-400)">${new Date(o.created_at).toLocaleTimeString('pl-PL', {hour:'2-digit',minute:'2-digit'})}</small></td>
+          <td>${escapeHtml(o.customer_name)}<br>
+              <small style="color:var(--gray-400)">${escapeHtml(o.customer_email)}</small></td>
+          <td title="${escapeHtml(o.file_original_name)}">${truncate(o.file_original_name, 20)}</td>
+          <td>${o.estimated_weight_g ? o.estimated_weight_g.toFixed(1) + 'g' : '-'}</td>
+          <td><strong>${o.total_cost ? o.total_cost.toFixed(2) + ' zł' : '-'}</strong></td>
+          <td><span class="badge badge-${o.payment_status === 'paid' ? 'paid' : 'new'}">${o.payment_status}</span></td>
+          <td><span class="badge badge-${o.status}">${getStatusLabel(o.status)}</span></td>
+          <td>
+            <div style="display: flex; gap: 6px; align-items: center;">
+              <button class="btn btn-outline" style="padding: 6px 12px; font-size: 0.8rem;" 
+                      onclick="viewOrder('${o.order_id}')" title="Szczegóły">
+                <span class="material-symbols-outlined" style="font-size: 16px;">visibility</span>
+              </button>
+              <a class="btn btn-outline" style="padding: 6px 12px; font-size: 0.8rem; text-decoration: none;" 
+                 href="/api/admin/orders/${o.order_id}/download" title="Pobierz plik STL">
+                <span class="material-symbols-outlined" style="font-size: 16px;">download</span>
+              </a>
+              <button class="btn btn-primary" style="padding: 6px 12px; font-size: 0.8rem;" 
+                      onclick="sendToPrinter('${o.order_id}')" title="Wyślij bezpośrednio na drukarkę 3D">
+                <span class="material-symbols-outlined" style="font-size: 16px;">print</span>
+                <span>Drukuj</span>
+              </button>
+            </div>
+          </td>
+        </tr>
+      `).join('');
+    }
+
+    function renderPagination(pagination) {
+      const container = document.getElementById('pagination');
+      if (pagination.pages <= 1) {
+        container.innerHTML = '';
+        return;
+      }
+
+      let html = '';
+      for (let i = 1; i <= pagination.pages; i++) {
+        html += `<button class="btn ${i === pagination.page ? 'btn-primary' : 'btn-outline'}" 
+                         style="padding: 8px 14px; font-size: 0.85rem;"
+                         onclick="goToPage(${i})">${i}</button>`;
+      }
+      container.innerHTML = html;
+    }
+
+    // === Szczegóły zamówienia ===
+    window.viewOrder = async function(orderId) {
+      try {
+        const res = await fetch(`/api/admin/orders/${orderId}`);
+        const o = await res.json();
+
+        document.getElementById('modal-title').textContent = `Zamówienie ${o.order_id}`;
+        
+        document.getElementById('modal-body').innerHTML = `
+          <div class="detail-grid">
+            <div class="detail-item">
+              <div class="detail-item__label">Status</div>
+              <div class="detail-item__value"><span class="badge badge-${o.status}">${getStatusLabel(o.status)}</span></div>
+            </div>
+            <div class="detail-item">
+              <div class="detail-item__label">Płatność</div>
+              <div class="detail-item__value"><span class="badge badge-${o.payment_status === 'paid' ? 'paid' : 'new'}">${o.payment_status}</span></div>
+            </div>
+            <div class="detail-item">
+              <div class="detail-item__label">Klient</div>
+              <div class="detail-item__value">${escapeHtml(o.customer_name)}</div>
+            </div>
+            <div class="detail-item">
+              <div class="detail-item__label">Email</div>
+              <div class="detail-item__value">${escapeHtml(o.customer_email)}</div>
+            </div>
+            <div class="detail-item">
+              <div class="detail-item__label">Telefon</div>
+              <div class="detail-item__value">${escapeHtml(o.customer_phone || '-')}</div>
+            </div>
+            <div class="detail-item">
+              <div class="detail-item__label">Plik</div>
+              <div class="detail-item__value">${escapeHtml(o.file_original_name)}</div>
+            </div>
+            <div class="detail-item">
+              <div class="detail-item__label">Materiał</div>
+              <div class="detail-item__value">${o.material} / ${o.color}</div>
+            </div>
+            <div class="detail-item">
+              <div class="detail-item__label">Wypełnienie</div>
+              <div class="detail-item__value">${o.infill_percent}%</div>
+            </div>
+            <div class="detail-item">
+              <div class="detail-item__label">Warstwa</div>
+              <div class="detail-item__value">${o.layer_height} mm</div>
+            </div>
+            <div class="detail-item">
+              <div class="detail-item__label">Objętość modelu</div>
+              <div class="detail-item__value">${o.model_volume_cm3 ? o.model_volume_cm3.toFixed(2) + ' cm³' : '-'}</div>
+            </div>
+            <div class="detail-item">
+              <div class="detail-item__label">Szacowana waga</div>
+              <div class="detail-item__value">${o.estimated_weight_g ? o.estimated_weight_g.toFixed(1) + ' g' : '-'}</div>
+            </div>
+            <div class="detail-item">
+              <div class="detail-item__label">Koszt materiału</div>
+              <div class="detail-item__value">${o.material_cost ? o.material_cost.toFixed(2) + ' zł' : '-'}</div>
+            </div>
+            <div class="detail-item">
+              <div class="detail-item__label">Koszt wysyłki</div>
+              <div class="detail-item__value">${o.shipping_cost ? o.shipping_cost.toFixed(2) + ' zł' : '-'}</div>
+            </div>
+            <div class="detail-item">
+              <div class="detail-item__label">RAZEM</div>
+              <div class="detail-item__value" style="font-size: 1.2rem; color: var(--primary);">
+                <strong>${o.total_cost ? o.total_cost.toFixed(2) + ' zł' : '-'}</strong>
+              </div>
+            </div>
+          </div>
+          <hr style="margin: 16px 0; border: none; border-top: 1px solid var(--gray-200);">
+          <div class="detail-grid">
+            <div class="detail-item" style="grid-column: 1/-1;">
+              <div class="detail-item__label">Paczkomat InPost</div>
+              <div class="detail-item__value">📦 ${escapeHtml(o.inpost_locker_name || '')} - ${escapeHtml(o.inpost_locker_address || '')}</div>
+            </div>
+            ${o.notes ? `
+            <div class="detail-item" style="grid-column: 1/-1;">
+              <div class="detail-item__label">Uwagi klienta</div>
+              <div class="detail-item__value">${escapeHtml(o.notes)}</div>
+            </div>` : ''}
+            <div class="detail-item">
+              <div class="detail-item__label">Data zamówienia</div>
+              <div class="detail-item__value">${formatDate(o.created_at)}</div>
+            </div>
+            <div class="detail-item">
+              <div class="detail-item__label">Data płatności</div>
+              <div class="detail-item__value">${o.paid_at ? formatDate(o.paid_at) : '-'}</div>
+            </div>
+          </div>
+
+          <div style="margin-top: 20px;">
+            <label class="form-label">Zmień status zamówienia</label>
+            <div style="display: flex; gap: 8px; flex-wrap: wrap;">
+              <select class="form-select" id="status-select" style="max-width: 200px;">
+                <option value="new" ${o.status === 'new' ? 'selected' : ''}>Nowe</option>
+                <option value="paid" ${o.status === 'paid' ? 'selected' : ''}>Opłacone</option>
+                <option value="printing" ${o.status === 'printing' ? 'selected' : ''}>W druku</option>
+                <option value="printed" ${o.status === 'printed' ? 'selected' : ''}>Wydrukowane</option>
+                <option value="shipped" ${o.status === 'shipped' ? 'selected' : ''}>Wysłane</option>
+                <option value="delivered" ${o.status === 'delivered' ? 'selected' : ''}>Dostarczone</option>
+                <option value="cancelled" ${o.status === 'cancelled' ? 'selected' : ''}>Anulowane</option>
+              </select>
+              <button class="btn btn-primary" onclick="updateStatus('${o.order_id}')">Zapisz status</button>
+            </div>
+          </div>
+        `;
+
+        document.getElementById('modal-footer').innerHTML = `
+          <button class="btn btn-primary" onclick="sendToPrinter('${o.order_id}')">
+            <span class="material-symbols-outlined" style="font-size: 18px;">print</span>
+            <span>Wyślij na drukarkę 3D</span>
+          </button>
+          <a class="btn btn-outline" href="/api/admin/orders/${o.order_id}/download">
+            <span class="material-symbols-outlined" style="font-size: 18px;">download</span>
+            <span>Pobierz plik STL</span>
+          </a>
+          <button class="btn btn-danger" onclick="deleteOrder('${o.order_id}')">
+            <span class="material-symbols-outlined" style="font-size: 18px;">delete</span>
+            <span>Usuń zamówienie</span>
+          </button>
+        `;
+
+        document.getElementById('order-modal').classList.add('visible');
+      } catch(e) {
+        alert('Błąd ładowania zamówienia');
+      }
+    };
+
+    // === Wyślij na drukarkę ===
+    window.sendToPrinter = async function(orderId) {
+      if (!confirm(`Wysłać zamówienie ${orderId} bezpośrednio na drukarkę / do kolejki druku?`)) return;
+      try {
+        const res = await fetch(`/api/admin/orders/${orderId}/send-to-printer`, {
+          method: 'POST'
+        });
+        const data = await res.json();
+        if (res.ok) {
+          alert('✅ ' + data.message);
+          const modal = document.getElementById('order-modal');
+          if (modal.classList.contains('visible')) {
+            modal.classList.remove('visible');
+          }
+          loadStats();
+          loadOrders();
+        } else {
+          alert('❌ ' + (data.error || 'Błąd wysyłania'));
+        }
+      } catch (e) {
+        alert('Błąd połączenia z drukarką');
+      }
+    };
+
+    // === Zmień status ===
+    window.updateStatus = async function(orderId) {
+      const newStatus = document.getElementById('status-select').value;
+      try {
+        const res = await fetch(`/api/admin/orders/${orderId}/status`, {
+          method: 'PATCH',
+          headers: { 'Content-Type': 'application/json' },
+          body: JSON.stringify({ status: newStatus })
+        });
+        if (res.ok) {
+          alert('Status zaktualizowany!');
+          document.getElementById('order-modal').classList.remove('visible');
+          loadStats();
+          loadOrders();
+        }
+      } catch(e) {
+        alert('Błąd aktualizacji statusu');
+      }
+    };
+
+    // === Usuń zamówienie ===
+    window.deleteOrder = async function(orderId) {
+      if (!confirm('Czy na pewno chcesz usunąć to zamówienie? Tej operacji nie można cofnąć.')) return;
+      try {
+        const res = await fetch(`/api/admin/orders/${orderId}`, { method: 'DELETE' });
+        if (res.ok) {
+          document.getElementById('order-modal').classList.remove('visible');
+          loadStats();
+          loadOrders();
+        }
+      } catch(e) {
+        alert('Błąd usuwania zamówienia');
+      }
+    };
+
+    // === Paginacja ===
+    window.goToPage = function(page) {
+      currentPage = page;
+      loadOrders();
+    };
+
+    // === Event Listeners ===
+    document.getElementById('btn-refresh').addEventListener('click', () => {
+      loadStats();
+      loadOrders();
+    });
+
+    document.getElementById('search-input').addEventListener('input', debounce(() => {
+      currentPage = 1;
+      loadOrders();
+    }, 300));
+
+    document.getElementById('filter-status').addEventListener('change', () => {
+      currentPage = 1;
+      loadOrders();
+    });
+
+    document.getElementById('btn-export').addEventListener('click', () => {
+      window.location.href = '/api/admin/export';
+    });
+
+    document.getElementById('modal-close').addEventListener('click', () => {
+      document.getElementById('order-modal').classList.remove('visible');
+    });
+
+    document.getElementById('order-modal').addEventListener('click', (e) => {
+      if (e.target === e.currentTarget) {
+        document.getElementById('order-modal').classList.remove('visible');
+      }
+    });
+
+    // === Helpers ===
+    function getStatusLabel(status) {
+      const labels = {
+        'new': 'Nowe',
+        'paid': 'Opłacone',
+        'printing': 'W druku',
+        'printed': 'Wydrukowane',
+        'shipped': 'Wysłane',
+        'delivered': 'Dostarczone',
+        'cancelled': 'Anulowane'
+      };
+      return labels[status] || status;
+    }
+
+    function escapeHtml(str) {
+      if (!str) return '';
+      const div = document.createElement('div');
+      div.textContent = str;
+      return div.innerHTML;
+    }
+
+    function truncate(str, len) {
+      if (!str) return '';
+      return str.length > len ? str.substring(0, len) + '...' : str;
+    }
+
+    function formatDate(dateStr) {
+      if (!dateStr) return '-';
+      return new Date(dateStr).toLocaleString('pl-PL');
+    }
+
+    function debounce(fn, delay) {
+      let timer;
+      return function(...args) {
+        clearTimeout(timer);
+        timer = setTimeout(() => fn.apply(this, args), delay);
+      };
+    }
+
+  })();
+  </script>
+</body>
+</html>

@@ -1,0 +1,11 @@
+# robots.txt – Druk3D Studio
+User-agent: *
+Allow: /
+Allow: /blog
+
+# Zasoby prywatne, panel admina i pliki klientów
+Disallow: /admin
+Disallow: /api/
+Disallow: /uploads/
+
+Sitemap: http://localhost:3000/sitemap.xml

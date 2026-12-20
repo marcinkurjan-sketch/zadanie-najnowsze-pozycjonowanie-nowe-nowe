@@ -1,0 +1,886 @@
+<!DOCTYPE html>
+<html lang="pl">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Druk 3D na zamówienie z wyceną online | Druk3D Studio</title>
+  <meta name="description" content="Prześlij plik STL, OBJ, 3MF lub STEP i od razu poznaj cenę wydruku 3D. Druk z PLA, PETG, ABS i TPU, wysyłka do Paczkomatu InPost w 24–48 h.">
+  <link rel="canonical" href="__BASE_URL__/">
+  <link rel="icon" href="/favicon.svg" type="image/svg+xml">
+  <meta name="theme-color" content="#0b0b0d">
+  <!-- Open Graph – czytelny podgląd przy udostępnianiu linku w mediach społecznościowych -->
+  <meta property="og:type" content="website">
+  <meta property="og:locale" content="pl_PL">
+  <meta property="og:site_name" content="Druk3D Studio">
+  <meta property="og:title" content="Druk 3D na zamówienie z wyceną online | Druk3D Studio">
+  <meta property="og:description" content="Prześlij model 3D, wybierz materiał i kolor, zapłać online i odbierz wydruk w Paczkomacie InPost.">
+  <meta property="og:url" content="__BASE_URL__/">
+  
+  <!-- Preload LCP image + asynchroniczne ładowanie fontów Google (bez blokowania FCP/LCP) -->
+  <link rel="preload" as="image" href="/images/hero-3dprint.jpg" fetchpriority="high">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Roboto:wght@400;500;700&family=Material+Symbols+Outlined:opsz,wght,FILL,GRAD@24,400,0,0&display=swap" media="print" onload="this.media='all'">
+  <noscript><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Roboto:wght@400;500;700&family=Material+Symbols+Outlined:opsz,wght,FILL,GRAD@24,400,0,0&display=swap"></noscript>
+  
+  <link rel="stylesheet" href="/css/style.css">
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": "BreadcrumbList",
+    "itemListElement": [
+      {
+        "@type": "ListItem",
+        "position": 1,
+        "name": "Strona główna",
+        "item": "__BASE_URL__/"
+      },
+      {
+        "@type": "ListItem",
+        "position": 2,
+        "name": "Wyceń wydruk 3D",
+        "item": "__BASE_URL__/#steps-nav"
+      }
+    ]
+  }
+  </script>
+</head>
+<body>
+
+  <!-- ===================== M3 TOP APP BAR ===================== -->
+  <header class="header">
+    <div class="container header__inner">
+      <a href="/" class="header__logo" aria-label="MMK Druk3D Studio – strona główna">
+        <div class="header__logo-img-wrap">
+          <img src="/images/mmk-logo.jpg" alt="MMK – logo drukarki 3D" class="brand-logo-img" width="54" height="54">
+        </div>
+        <div>
+          <div class="header__title">MMK Druk3D Studio</div>
+          <div class="header__subtitle">Wydruki 3D na zamówienie • Wycena online</div>
+        </div>
+      </a>
+      <nav class="header__nav" aria-label="Nawigacja główna">
+        <a href="/" class="header-nav-link active" aria-current="page">
+          <span class="material-symbols-outlined" style="font-size: 18px;">calculate</span>
+          <span>Wyceń wydruk</span>
+        </a>
+        <a href="/blog" class="header-nav-link">
+          <span class="material-symbols-outlined" style="font-size: 18px;">article</span>
+          <span>Blog o druku 3D</span>
+        </a>
+      </nav>
+    </div>
+  </header>
+
+  <!-- ===================== MAIN WORKFLOW ===================== -->
+  <main class="main">
+    <div class="container">
+
+      <!-- ===================== BREADCRUMBS ===================== -->
+      <nav class="breadcrumbs" aria-label="Ścieżka nawigacji">
+        <ol class="breadcrumbs__list">
+          <li><a href="/">Strona główna</a></li>
+          <li aria-hidden="true" class="breadcrumbs__sep">›</li>
+          <li><a href="#steps-nav">Wyceń wydruk 3D</a></li>
+          <li aria-hidden="true" class="breadcrumbs__sep">›</li>
+          <li aria-current="page" id="breadcrumb-step">Prześlij model</li>
+        </ol>
+      </nav>
+
+      <!-- ===================== HERO (H1 + GRAFIKA) ===================== -->
+      <section class="hero" aria-labelledby="intro-title">
+        <div class="hero__content">
+          <div class="hero__eyebrow">
+            <span class="material-symbols-outlined" style="font-size: 18px;">bolt</span>
+            <span>Druk 3D FDM • Wysyłka do Paczkomatu w 24–48 h</span>
+          </div>
+          <h1 class="hero__title" id="intro-title">Druk 3D na zamówienie z wyceną online</h1>
+          <p class="hero__lead">
+            Prześlij swój model STL, OBJ, 3MF lub STEP i w 2 sekundy sprawdź wagę, podgląd 3D oraz cenę wydruku.
+            Drukujemy precyzyjnie z PLA, PETG, ABS i TPU i wysyłamy prosto do Twojego Paczkomatu InPost.
+          </p>
+          <div class="hero__actions">
+            <a href="#steps-nav" class="btn btn-primary btn-lg">
+              <span class="material-symbols-outlined">upload_file</span>
+              <span>Prześlij plik i wyceń</span>
+            </a>
+            <a href="/blog/pla-petg-abs-tpu-jaki-material-wybrac" class="btn btn-tonal btn-lg">
+              <span class="material-symbols-outlined">science</span>
+              <span>Porównaj materiały</span>
+            </a>
+          </div>
+          <ul class="hero__pills" aria-label="Jak to działa w 3 krokach">
+            <li><span class="material-symbols-outlined" style="font-size: 16px; color: var(--md-sys-color-primary);">looks_one</span> Wgraj plik STL</li>
+            <li><span class="material-symbols-outlined" style="font-size: 16px; color: var(--md-sys-color-primary);">looks_two</span> Dobierz materiał i kolor</li>
+            <li><span class="material-symbols-outlined" style="font-size: 16px; color: var(--md-sys-color-primary);">looks_3</span> Odbierz w Paczkomacie</li>
+          </ul>
+        </div>
+
+        <div class="hero__media">
+          <img src="/images/hero-3dprint.jpg" alt="Precyzyjna drukarka 3D MMK drukująca prototyp mechaniczny" class="hero__img" width="960" height="540" fetchpriority="high" decoding="async">
+          <div class="hero__badge hero__badge--top">
+            <span class="material-symbols-outlined" style="font-size: 18px; color: var(--md-sys-color-primary);">speed</span>
+            <span>Wycena natychmiast</span>
+          </div>
+          <div class="hero__badge hero__badge--bottom">
+            <span class="material-symbols-outlined" style="font-size: 18px; color: var(--md-sys-color-success);">local_shipping</span>
+            <span>Paczkomat InPost 16 zł</span>
+          </div>
+        </div>
+      </section>
+
+      <!-- M3 Stepper Navigation (Filter & Step Chips) -->
+      <nav class="steps" id="steps-nav" aria-label="Etapy zamówienia">
+        <button type="button" class="step active clickable" data-step="1">
+          <span class="step__number">1</span>
+          <span class="material-symbols-outlined" style="font-size: 18px;" aria-hidden="true">upload_file</span>
+          <span>Prześlij Model</span>
+        </button>
+        <button type="button" class="step clickable" data-step="2">
+          <span class="step__number">2</span>
+          <span class="material-symbols-outlined" style="font-size: 18px;" aria-hidden="true">tune</span>
+          <span>Opcje Wydruku</span>
+        </button>
+        <button type="button" class="step clickable" data-step="3">
+          <span class="step__number">3</span>
+          <span class="material-symbols-outlined" style="font-size: 18px;" aria-hidden="true">local_shipping</span>
+          <span>Dane i Paczkomat</span>
+        </button>
+        <button type="button" class="step clickable" data-step="4">
+          <span class="step__number">4</span>
+          <span class="material-symbols-outlined" style="font-size: 18px;" aria-hidden="true">receipt_long</span>
+          <span>Podsumowanie</span>
+        </button>
+      </nav>
+
+      <!-- ===================== KROK 1: Upload pliku ===================== -->
+      <div class="section active" id="section-1">
+        <div class="card">
+          <h2 class="card__title">
+            <span class="card__title-icon-wrapper">
+              <span class="material-symbols-outlined">cloud_upload</span>
+            </span>
+            Prześlij swój model 3D
+          </h2>
+
+          <div class="dropzone" id="dropzone">
+            <div class="dropzone__icon-container">
+              <span class="material-symbols-outlined">upload_file</span>
+            </div>
+            <div class="dropzone__text">Przeciągnij plik tutaj lub kliknij, aby wybrać z dysku</div>
+            <div class="dropzone__hint">Obsługiwane formaty CAD/3D: STL, OBJ, 3MF, STEP • Maks. 100 MB</div>
+            <input type="file" class="dropzone__input" id="file-input" 
+                   accept=".stl,.obj,.3mf,.step,.stp,.iges,.igs">
+          </div>
+
+          <!-- Podgląd 3D -->
+          <div class="preview-container" id="preview-container">
+            <div class="viewer-wrapper">
+              <canvas id="stl-viewer" role="img" aria-label="Interaktywny podgląd 3D przesłanego modelu"></canvas>
+              <div class="viewer-hint">
+                <span class="material-symbols-outlined" style="font-size: 16px;">pan_tool</span>
+                <span>Obrót: lewy przycisk • Zoom: rolka • Przesuwanie: prawy przycisk</span>
+              </div>
+              <button class="viewer-reset-btn" id="btn-reset-camera" title="Zresetuj pozycję kamery">
+                <span class="material-symbols-outlined" style="font-size: 18px;">center_focus_strong</span>
+                <span>Wycentruj widok</span>
+              </button>
+            </div>
+            
+            <div style="display: flex; justify-content: space-between; align-items: center; margin-top: 16px; flex-wrap: wrap; gap: 10px;">
+              <button class="btn-change-file" id="btn-change-file">
+                <span class="material-symbols-outlined" style="font-size: 18px;">restart_alt</span>
+                <span>Zmień / wybierz inny model</span>
+              </button>
+              <span id="dimension-warning" style="display: none; color: var(--md-sys-color-error); font-size: 0.875rem; font-weight: 600; display: flex; align-items: center; gap: 4px;">
+                <span class="material-symbols-outlined" style="font-size: 18px;">warning</span>
+                <span>Model przekracza 250×250×250 mm (może wymagać podziału)</span>
+              </span>
+            </div>
+            
+            <!-- M3 Spec Grid -->
+            <div class="model-info" id="model-info">
+              <div class="model-info__item">
+                <div class="model-info__label">
+                  Wymiary X <span class="tooltip-trigger" data-tooltip="Szerokość modelu w osi X">?</span>
+                </div>
+                <div class="model-info__value" id="dim-x">-</div>
+              </div>
+              <div class="model-info__item">
+                <div class="model-info__label">
+                  Wymiary Y <span class="tooltip-trigger" data-tooltip="Długość/Głębokość modelu w osi Y">?</span>
+                </div>
+                <div class="model-info__value" id="dim-y">-</div>
+              </div>
+              <div class="model-info__item">
+                <div class="model-info__label">
+                  Wymiary Z <span class="tooltip-trigger" data-tooltip="Wysokość modelu w osi Z">?</span>
+                </div>
+                <div class="model-info__value" id="dim-z">-</div>
+              </div>
+              <div class="model-info__item">
+                <div class="model-info__label">
+                  Objętość <span class="tooltip-trigger" data-tooltip="Całkowita objętość bryły modelu liczona z siatki">?</span>
+                </div>
+                <div class="model-info__value" id="model-volume">-</div>
+              </div>
+              <div class="model-info__item">
+                <div class="model-info__label">
+                  Siatka 3D <span class="tooltip-trigger" data-tooltip="Liczba trójkątów tworzących siatkę modelu">?</span>
+                </div>
+                <div class="model-info__value" id="model-triangles">-</div>
+              </div>
+              <div class="model-info__item">
+                <div class="model-info__label">Rozmiar pliku</div>
+                <div class="model-info__value" id="file-size">-</div>
+              </div>
+            </div>
+
+            <div class="alert alert-info" style="margin-top: 20px;">
+              <span class="material-symbols-outlined" style="color: var(--md-sys-color-primary);">info</span>
+              <span>Model wczytany poprawnie. Sprawdź wymiary geometryczne i przejdź do konfiguracji parametrów druku.</span>
+            </div>
+          </div>
+        </div>
+
+        <div class="nav-buttons">
+          <div></div>
+          <button class="btn btn-primary btn-lg" id="btn-to-step2" disabled>
+            <span>Dalej: Opcje wydruku</span>
+            <span class="material-symbols-outlined">arrow_forward</span>
+          </button>
+        </div>
+      </div>
+
+      <!-- ===================== KROK 2: Opcje wydruku ===================== -->
+      <div class="section" id="section-2">
+        
+        <!-- Persistent M3 Mini Summary Bar -->
+        <div class="mini-summary-bar">
+          <div class="mini-summary-item">
+            <span class="material-symbols-outlined" style="font-size: 20px; color: var(--md-sys-color-primary);">folder</span>
+            <span>Model: <strong id="mini-filename">-</strong></span>
+          </div>
+          <div class="mini-summary-item">
+            <span class="material-symbols-outlined" style="font-size: 20px; color: var(--md-sys-color-secondary);">straighten</span>
+            <span>Wymiary: <strong id="mini-dimensions">-</strong></span>
+          </div>
+          <div class="mini-summary-item">
+            <span class="material-symbols-outlined" style="font-size: 20px; color: var(--md-sys-color-tertiary);">scale</span>
+            <span>Waga: <strong id="mini-weight">- g</strong></span>
+          </div>
+          <div class="mini-summary-item">
+            <span class="material-symbols-outlined" style="font-size: 20px; color: var(--md-sys-color-primary);">payments</span>
+            <span>Koszt: <span class="mini-summary-price" id="mini-price">- zł</span></span>
+          </div>
+        </div>
+
+        <div class="card">
+          <div style="display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 14px; margin-bottom: 24px;">
+            <h2 class="card__title" style="margin-bottom: 0;">
+              <span class="card__title-icon-wrapper">
+                <span class="material-symbols-outlined">tune</span>
+              </span>
+              Opcje wydruku
+            </h2>
+            <button class="preset-btn" id="btn-apply-defaults">
+              <span class="material-symbols-outlined" style="font-size: 18px;">bolt</span>
+              <span>Ustawienia zalecane (Standard)</span>
+            </button>
+          </div>
+
+          <!-- Wypełnienie -->
+          <div class="form-group">
+            <label class="form-label">
+              Wypełnienie wnętrza (infill)
+              <span class="tooltip-trigger" data-tooltip="Gęstość wewnętrznej kratownicy modelu. 20% to optymalny standard do większości zastosowań.">?</span>
+            </label>
+            <div class="options-grid" id="infill-options">
+              <div class="option-card" data-infill="10">
+                <div class="option-card__title">🪶 10% - Lekki</div>
+                <div class="option-card__desc">Elementy dekoracyjne, figurki, minimalna waga</div>
+              </div>
+              <div class="option-card selected" data-infill="20">
+                <div class="option-card__title">⚙️ 20% - Standardowy</div>
+                <div class="option-card__desc">Optymalny balans lekkości i sztywności (zalecany)</div>
+              </div>
+              <div class="option-card" data-infill="50">
+                <div class="option-card__title">🛡️ 50% - Mocny</div>
+                <div class="option-card__desc">Uchwyty, obudowy, części mechaniczne użytkowe</div>
+              </div>
+              <div class="option-card" data-infill="100">
+                <div class="option-card__title">💎 100% - Pełny</div>
+                <div class="option-card__desc">Lita bryła, maksymalna odporność na ściskanie</div>
+              </div>
+            </div>
+          </div>
+
+          <!-- Materiał -->
+          <div class="form-group" style="margin-top: 28px;">
+            <label class="form-label">
+              Materiał filamentu
+              <span class="tooltip-trigger" data-tooltip="PLA to tworzywo uniwersalne. PETG jest odporniejsze na chemię i wilgoć. ABS na wyższe temperatury. TPU jest elastyczne jak guma.">?</span>
+            </label>
+            <div class="options-grid" id="material-options">
+              <div class="option-card selected" data-material="PLA" data-density="1.24">
+                <div class="option-card__title">PLA • 100 zł/100g</div>
+                <div class="option-card__desc">Standardowy, gładki, biodegradowalny (baza)</div>
+              </div>
+              <div class="option-card" data-material="PETG" data-density="1.27">
+                <div class="option-card__title">PETG • 115 zł/100g</div>
+                <div class="option-card__desc">Odporny na czynniki atmosferyczne, wodę i chemię</div>
+              </div>
+              <div class="option-card" data-material="ABS" data-density="1.04">
+                <div class="option-card__title">ABS • 130 zł/100g</div>
+                <div class="option-card__desc">Odporny termicznie (do 95°C), części techniczne</div>
+              </div>
+              <div class="option-card" data-material="TPU" data-density="1.21">
+                <div class="option-card__title">TPU • 160 zł/100g</div>
+                <div class="option-card__desc">Elastyczny jak guma, uszczelki, amortyzacja</div>
+              </div>
+            </div>
+          </div>
+
+          <!-- Kolor z natychmiastowym podglądem na 3D -->
+          <div class="form-group" style="margin-top: 28px;">
+            <label class="form-label">
+              Kolor filamentu
+              <span class="tooltip-trigger" data-tooltip="Wybrany kolor zostanie natychmiast odwzorowany na modelu w podglądzie 3D">?</span>
+            </label>
+            <div class="color-options" id="color-options">
+              <div class="color-item" data-color="Biały" data-hex="#ffffff">
+                <div class="color-option selected" data-color="Biały" style="background: #ffffff;" title="Biały"></div>
+                <span class="color-name">Biały</span>
+              </div>
+              <div class="color-item" data-color="Czarny" data-hex="#1a1a1a">
+                <div class="color-option" data-color="Czarny" style="background: #1a1a1a;" title="Czarny"></div>
+                <span class="color-name">Czarny</span>
+              </div>
+              <div class="color-item" data-color="Szary" data-hex="#808080">
+                <div class="color-option" data-color="Szary" style="background: #808080;" title="Szary"></div>
+                <span class="color-name">Szary</span>
+              </div>
+              <div class="color-item" data-color="Czerwony" data-hex="#e53e3e">
+                <div class="color-option" data-color="Czerwony" style="background: #e53e3e;" title="Czerwony"></div>
+                <span class="color-name">Czerwony</span>
+              </div>
+              <div class="color-item" data-color="Niebieski" data-hex="#3182ce">
+                <div class="color-option" data-color="Niebieski" style="background: #3182ce;" title="Niebieski"></div>
+                <span class="color-name">Niebieski</span>
+              </div>
+              <div class="color-item" data-color="Zielony" data-hex="#38a169">
+                <div class="color-option" data-color="Zielony" style="background: #38a169;" title="Zielony"></div>
+                <span class="color-name">Zielony</span>
+              </div>
+              <div class="color-item" data-color="Żółty" data-hex="#ecc94b">
+                <div class="color-option" data-color="Żółty" style="background: #ecc94b;" title="Żółty"></div>
+                <span class="color-name">Żółty</span>
+              </div>
+              <div class="color-item" data-color="Pomarańczowy" data-hex="#ed8936">
+                <div class="color-option" data-color="Pomarańczowy" style="background: #ed8936;" title="Pomarańczowy"></div>
+                <span class="color-name">Pomarańcz</span>
+              </div>
+              <div class="color-item" data-color="Fioletowy" data-hex="#805ad5">
+                <div class="color-option" data-color="Fioletowy" style="background: #805ad5;" title="Fioletowy"></div>
+                <span class="color-name">Fiolet</span>
+              </div>
+              <div class="color-item" data-color="Różowy" data-hex="#ed64a6">
+                <div class="color-option" data-color="Różowy" style="background: #ed64a6;" title="Różowy"></div>
+                <span class="color-name">Różowy</span>
+              </div>
+            </div>
+          </div>
+
+          <!-- Wysokość warstwy -->
+          <div class="form-group" style="margin-top: 28px;">
+            <label class="form-label">
+              Jakość wykończenia (wysokość warstwy)
+              <span class="tooltip-trigger" data-tooltip="Wpływa na gładkość powierzchni modelu. 0.2mm to złoty środek między jakością a czasem druku.">?</span>
+            </label>
+            <div class="options-grid" id="layer-options">
+              <div class="option-card" data-layer="0.1">
+                <div class="option-card__title">✨ 0.1 mm - Ultra Detail</div>
+                <div class="option-card__desc">Praktycznie niewidoczne warstwy, najwyższa precyzja</div>
+              </div>
+              <div class="option-card selected" data-layer="0.2">
+                <div class="option-card__title">👌 0.2 mm - Standard</div>
+                <div class="option-card__desc">Doskonały balans gładkości i czasu (zalecany)</div>
+              </div>
+              <div class="option-card" data-layer="0.3">
+                <div class="option-card__title">⚡ 0.3 mm - Draft</div>
+                <div class="option-card__desc">Wyraźniejsze warstwy, szybkie prototypowanie</div>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- M3 Podgląd ceny na żywo -->
+        <div class="card">
+          <h2 class="card__title">
+            <span class="card__title-icon-wrapper">
+              <span class="material-symbols-outlined">payments</span>
+            </span>
+            Kalkulacja kosztów na żywo
+          </h2>
+          <div class="price-summary">
+            <div class="price-row">
+              <span>Szacowana waga wydruku</span>
+              <span class="price-value" id="est-weight">- g</span>
+            </div>
+            <div class="price-row">
+              <span>Koszt materiału <small id="material-rate-label">(100,00 zł / 100g - PLA)</small></span>
+              <span class="price-value" id="est-material-cost">- zł</span>
+            </div>
+            <div class="price-row">
+              <span>Wysyłka InPost Paczkomat 24/7</span>
+              <span class="price-value" id="est-shipping">16,00 zł</span>
+            </div>
+            <div class="price-row total">
+              <span>RAZEM DO ZAPŁATY</span>
+              <span id="est-total">- zł</span>
+            </div>
+          </div>
+        </div>
+
+        <div class="nav-buttons">
+          <button class="btn btn-outline" id="btn-back-to-1">
+            <span class="material-symbols-outlined">arrow_back</span>
+            <span>Wstecz</span>
+          </button>
+          <button class="btn btn-primary btn-lg" id="btn-to-step3">
+            <span>Dalej: Dane i wysyłka</span>
+            <span class="material-symbols-outlined">arrow_forward</span>
+          </button>
+        </div>
+      </div>
+
+      <!-- ===================== KROK 3: Dane klienta i InPost ===================== -->
+      <div class="section" id="section-3">
+        
+        <!-- Persistent M3 Mini Summary Bar -->
+        <div class="mini-summary-bar">
+          <div class="mini-summary-item">
+            <span class="material-symbols-outlined" style="font-size: 20px; color: var(--md-sys-color-primary);">folder</span>
+            <span>Model: <strong id="mini-filename-step3">-</strong></span>
+          </div>
+          <div class="mini-summary-item">
+            <span class="material-symbols-outlined" style="font-size: 20px; color: var(--md-sys-color-secondary);">tune</span>
+            <span>Konfiguracja: <strong id="mini-options-step3">-</strong></span>
+          </div>
+          <div class="mini-summary-item">
+            <span class="material-symbols-outlined" style="font-size: 20px; color: var(--md-sys-color-primary);">payments</span>
+            <span>Suma: <span class="mini-summary-price" id="mini-price-step3">- zł</span></span>
+          </div>
+        </div>
+
+        <div class="card">
+          <h2 class="card__title">
+            <span class="card__title-icon-wrapper">
+              <span class="material-symbols-outlined">badge</span>
+            </span>
+            Dane kontaktowe zamawiającego
+          </h2>
+
+          <div class="form-grid">
+            <div class="form-group">
+              <label class="form-label" for="customer-name">Imię i nazwisko <span class="required">*</span></label>
+              <input type="text" class="form-input" id="customer-name" placeholder="Jan Kowalski" required>
+              <div class="field-error-msg" id="err-customer-name">Wprowadź imię i nazwisko (min. 3 znaki).</div>
+            </div>
+            <div class="form-group">
+              <label class="form-label" for="customer-email">Adres e-mail <span class="required">*</span></label>
+              <input type="email" class="form-input" id="customer-email" placeholder="jan.kowalski@example.com" required>
+              <div class="field-error-msg" id="err-customer-email">Wprowadź poprawny adres e-mail (np. jan@domena.pl).</div>
+            </div>
+            <div class="form-group">
+              <label class="form-label" for="customer-phone">Numer telefonu (do powiadomień SMS InPost)</label>
+              <input type="tel" class="form-input" id="customer-phone" placeholder="+48 123 456 789">
+              <div class="field-error-msg" id="err-customer-phone">Wprowadź poprawny numer telefonu.</div>
+            </div>
+          </div>
+
+          <div class="form-group full-width">
+            <label class="form-label" for="order-notes">
+              Uwagi technologiczne do druku (opcjonalnie)
+              <span class="tooltip-trigger" data-tooltip="Możesz podać preferowaną orientację druku, tolerancje spasowania elementów itp.">?</span>
+            </label>
+            <textarea class="form-textarea" id="order-notes" placeholder="Wskazówki technologiczne, pożądana orientacja na stole, pasowanie z innymi elementami..."></textarea>
+          </div>
+        </div>
+
+        <div class="card" id="card-inpost">
+          <h2 class="card__title">
+            <span class="card__title-icon-wrapper">
+              <span class="material-symbols-outlined">local_shipping</span>
+            </span>
+            Wybierz Paczkomat InPost <span class="required">*</span>
+          </h2>
+          <div class="field-error-msg" id="err-inpost-locker" style="margin-bottom: 16px; font-weight: 600;">
+            ⚠️ Proszę wybrać lub wskazać Paczkomat InPost przed przejściem do podsumowania.
+          </div>
+
+          <div class="inpost-container" id="inpost-map">
+            <div style="padding: 48px; text-align: center; color: var(--md-sys-color-on-surface-variant);">
+              <div class="spinner" style="margin: 0 auto 16px;"></div>
+              <p style="font-weight: 500;">Ładowanie mapy Paczkomatów InPost...</p>
+              <p style="font-size: 0.85rem; margin-top: 6px; opacity: 0.8;">W razie potrzeby możesz także wpisać kod paczkomatu ręcznie poniżej.</p>
+            </div>
+          </div>
+
+          <div class="selected-locker" id="selected-locker">
+            <div class="selected-locker__icon">
+              <span class="material-symbols-outlined">pin_drop</span>
+            </div>
+            <div class="selected-locker__info">
+              <h4 id="locker-name">-</h4>
+              <p id="locker-address">-</p>
+            </div>
+          </div>
+        </div>
+
+        <div class="nav-buttons">
+          <button class="btn btn-outline" id="btn-back-to-2">
+            <span class="material-symbols-outlined">arrow_back</span>
+            <span>Wstecz: Opcje</span>
+          </button>
+          <button class="btn btn-primary btn-lg" id="btn-to-step4">
+            <span>Dalej: Podsumowanie</span>
+            <span class="material-symbols-outlined">arrow_forward</span>
+          </button>
+        </div>
+      </div>
+
+      <!-- ===================== KROK 4: Podsumowanie i płatność ===================== -->
+      <div class="section" id="section-4">
+        <div class="card">
+          <h2 class="card__title">
+            <span class="card__title-icon-wrapper">
+              <span class="material-symbols-outlined">receipt_long</span>
+            </span>
+            Specyfikacja zamówienia
+          </h2>
+
+          <div class="detail-grid">
+            <div class="detail-item">
+              <div class="detail-item__label">Plik modelu</div>
+              <div class="detail-item__value" id="sum-file">-</div>
+            </div>
+            <div class="detail-item">
+              <div class="detail-item__label">Materiał & Kolor</div>
+              <div class="detail-item__value" id="sum-material">-</div>
+            </div>
+            <div class="detail-item">
+              <div class="detail-item__label">Wypełnienie wnętrza</div>
+              <div class="detail-item__value" id="sum-infill">-</div>
+            </div>
+            <div class="detail-item">
+              <div class="detail-item__label">Wysokość warstwy</div>
+              <div class="detail-item__value" id="sum-layer">-</div>
+            </div>
+            <div class="detail-item">
+              <div class="detail-item__label">Wymiary bryły</div>
+              <div class="detail-item__value" id="sum-dimensions">-</div>
+            </div>
+            <div class="detail-item">
+              <div class="detail-item__label">Waga obliczeniowa</div>
+              <div class="detail-item__value" id="sum-weight">-</div>
+            </div>
+          </div>
+
+          <hr style="margin: 24px 0; border: none; border-top: 1px solid var(--md-sys-color-surface-variant);">
+
+          <div class="detail-grid">
+            <div class="detail-item">
+              <div class="detail-item__label">Zamawiający</div>
+              <div class="detail-item__value" id="sum-customer">-</div>
+            </div>
+            <div class="detail-item">
+              <div class="detail-item__label">Adres e-mail</div>
+              <div class="detail-item__value" id="sum-email">-</div>
+            </div>
+            <div class="detail-item" style="grid-column: 1/-1;">
+              <div class="detail-item__label">Punkt Odbioru Paczkomat InPost</div>
+              <div class="detail-item__value" id="sum-locker">-</div>
+            </div>
+          </div>
+        </div>
+
+        <div class="card">
+          <div class="price-summary">
+            <div class="price-row">
+              <span>Koszt materiału</span>
+              <span class="price-value" id="sum-material-cost">- zł</span>
+            </div>
+            <div class="price-row">
+              <span>Wysyłka InPost Paczkomat</span>
+              <span class="price-value" id="sum-shipping">16,00 zł</span>
+            </div>
+            <div class="price-row total">
+              <span>ŁĄCZNIE DO ZAPŁATY</span>
+              <span id="sum-total">- zł</span>
+            </div>
+          </div>
+
+          <div style="margin-top: 24px; text-align: center;">
+            <div class="alert alert-info">
+              <span class="material-symbols-outlined">security</span>
+              <span>Płatność jest chroniona 256-bitowym szyfrowaniem SSL przez bramkę Stripe. Obsługujemy karty płatnicze, BLIK oraz szybkie przelewy Przelewy24.</span>
+            </div>
+          </div>
+        </div>
+
+        <div class="nav-buttons">
+          <button class="btn btn-outline" id="btn-back-to-3">
+            <span class="material-symbols-outlined">arrow_back</span>
+            <span>Wstecz</span>
+          </button>
+          <button class="btn btn-success btn-lg" id="btn-pay">
+            <span class="material-symbols-outlined">lock</span>
+            <span>Zapłać i przekaż do druku</span>
+          </button>
+        </div>
+      </div>
+
+      <!-- ===================== STRONA SUKCESU ===================== -->
+      <div class="section" id="section-success">
+        <div class="card success-page">
+          <div class="success-page__icon" style="color: var(--md-sys-color-success);">
+            <span class="material-symbols-outlined" style="font-size: 80px;">check_circle</span>
+          </div>
+          <h2 class="success-page__title">Zamówienie zostało przyjęte!</h2>
+          <div class="success-page__order-id" id="success-order-id">-</div>
+          <p style="color: var(--md-sys-color-on-surface-variant); max-width: 520px; margin: 0 auto 28px; line-height: 1.6;">
+            Dziękujemy za złożenie zamówienia. Otrzymasz potwierdzenie ze statusem na podany adres e-mail.
+            Twój model zostanie zweryfikowany, wydrukowany i nadany do wybranego Paczkomatu.
+          </p>
+          <a href="/" class="btn btn-primary btn-lg">
+            <span class="material-symbols-outlined">add_circle</span>
+            <span>Złóż kolejne zamówienie</span>
+          </a>
+        </div>
+      </div>
+
+      <!-- ===================== STRONA ANULOWANIA ===================== -->
+      <div class="section" id="section-cancel">
+        <div class="card success-page">
+          <div class="success-page__icon" style="color: var(--md-sys-color-error);">
+            <span class="material-symbols-outlined" style="font-size: 80px;">cancel</span>
+          </div>
+          <h2 class="success-page__title">Płatność została przerwana</h2>
+          <p style="color: var(--md-sys-color-on-surface-variant); max-width: 520px; margin: 0 auto 28px;">
+            Sesja płatności została anulowana. Twoje zamówienie nie zostało jeszcze opłacone.
+            Możesz wznowić proces lub skontaktować się z nami.
+          </p>
+          <a href="/" class="btn btn-primary btn-lg">
+            <span class="material-symbols-outlined">refresh</span>
+            <span>Spróbuj ponownie</span>
+          </a>
+        </div>
+      </div>
+
+      <!-- ===================== PREZENTACJA MATERIAŁÓW ===================== -->
+      <section class="showcase-card" aria-labelledby="showcase-title">
+        <div class="showcase-card__media">
+          <img src="/images/materials-3d.jpg" alt="Szpule filamentów PLA, PETG, ABS i TPU oraz gotowe wydruki 3D" class="showcase-card__img" loading="lazy" decoding="async" width="800" height="450">
+        </div>
+        <div class="showcase-card__body">
+          <h2 class="showcase-card__title" id="showcase-title">4 sprawdzone materiały do różnych zastosowań</h2>
+          <p class="showcase-card__text">
+            Niezależnie od tego, czy potrzebujesz estetycznego prototypu, wytrzymałego uchwytu czy elastycznej uszczelki — dobierzesz u nas idealny filament z natychmiastową wyceną.
+          </p>
+          <div class="material-chips-list">
+            <div class="material-chip-info">
+              <strong>PLA • 100 zł / 100 g</strong>
+              <span>Prototypy, obudowy, figurki</span>
+            </div>
+            <div class="material-chip-info">
+              <strong>PETG • 115 zł / 100 g</strong>
+              <span>Odporny na wilgoć i obciążenia</span>
+            </div>
+            <div class="material-chip-info">
+              <strong>ABS • 130 zł / 100 g</strong>
+              <span>Części techniczne do 95°C</span>
+            </div>
+            <div class="material-chip-info">
+              <strong>TPU • 160 zł / 100 g</strong>
+              <span>Elastyczna guma, uszczelki</span>
+            </div>
+          </div>
+          <div>
+            <a href="/blog/pla-petg-abs-tpu-jaki-material-wybrac" class="btn btn-outline">
+              <span>Zobacz pełne porównanie materiałów</span>
+              <span class="material-symbols-outlined" style="font-size: 18px;">arrow_forward</span>
+            </a>
+          </div>
+        </div>
+      </section>
+
+      <!-- ===================== M3 FAQ & PORADNIK ===================== -->
+      <section class="faq-section" id="faq" aria-labelledby="faq-heading">
+        <h2 class="faq-title" id="faq-heading">
+          <span class="material-symbols-outlined" style="color: var(--md-sys-color-primary);">help</span>
+          <span>Najczęstsze pytania o druk 3D (FAQ)</span>
+        </h2>
+
+        <div class="faq-item" id="faq-materialy">
+          <h3 class="faq-heading">
+            <button type="button" class="faq-question" aria-expanded="false">
+              <span>Jaki materiał wybrać do mojego wydruku 3D?</span>
+              <span class="faq-icon material-symbols-outlined" aria-hidden="true">expand_more</span>
+            </button>
+          </h3>
+          <div class="faq-answer">
+            <strong>PLA (100 zł/100g):</strong> Najbardziej uniwersalny materiał, idealny do figurek, obudów elektroniki, modeli wzorniczych i prototypów. Zapewnia wysoką dokładność i estetykę.<br><br>
+            <strong>PETG (115 zł/100g):</strong> Świetny do detali narażonych na wilgoć, słońce i chemię. Posiada większą elastyczność i udarność niż PLA.<br><br>
+            <strong>ABS (130 zł/100g):</strong> Przeznaczony do elementów technicznych pracujących w wyższych temperaturach (do 95°C), komór silnika i części motoryzacyjnych.<br><br>
+            <strong>TPU (160 zł/100g):</strong> Tworzywo elastyczne o strukturze gumy. Niezastąpione do uszczelek, odbojników, elastycznych osłon i amortyzatorów.
+          </div>
+        </div>
+
+        <div class="faq-item">
+          <h3 class="faq-heading">
+            <button type="button" class="faq-question" aria-expanded="false">
+              <span>Co oznacza parametr wypełnienia (infill)?</span>
+              <span class="faq-icon material-symbols-outlined" aria-hidden="true">expand_more</span>
+            </button>
+          </h3>
+          <div class="faq-answer">
+            Wydruki FDM nie są lite w środku – w celu redukcji masy i zachowania sztywności slicer tworzy wewnętrzną kratownicę. 
+            Wypełnienie <strong>20% (standard)</strong> to optymalny wybór dla 90% modeli. 
+            Wypełnienie <strong>50% lub 100%</strong> zalecamy wyłącznie do części poddawanych bezpośrednim obciążeniom mechanicznym i naprężeniom.
+          </div>
+        </div>
+
+        <div class="faq-item" id="faq-plik-stl">
+          <h3 class="faq-heading">
+            <button type="button" class="faq-question" aria-expanded="false">
+              <span>Jak przygotować i wyeksportować poprawny plik STL?</span>
+              <span class="faq-icon material-symbols-outlined" aria-hidden="true">expand_more</span>
+            </button>
+          </h3>
+          <div class="faq-answer">
+            Upewnij się, że model jest bryłą zamkniętą (tzw. <em>watertight / manifold</em>), bez odwróconych trójkątów. 
+            Jednostką eksportu w programie CAD (Fusion 360, Blender, SolidWorks) powinny być milimetry (mm). Maksymalny rozmiar modelu bez dzielenia to 250 × 250 × 250 mm.
+          </div>
+        </div>
+
+        <div class="faq-item">
+          <h3 class="faq-heading">
+            <button type="button" class="faq-question" aria-expanded="false">
+              <span>Jak szybko realizowane jest zamówienie?</span>
+              <span class="faq-icon material-symbols-outlined" aria-hidden="true">expand_more</span>
+            </button>
+          </h3>
+          <div class="faq-answer">
+            Zamówienia trafiają na farmę drukarek natychmiast po zaksięgowaniu płatności. 
+            Typowy czas wysyłki do Paczkomatu InPost to <strong>24 do 48 godzin roboczych</strong>. 
+            Kod odbioru i śledzenie paczki otrzymasz SMS-em oraz w aplikacji InPost. Najbliższy punkt odbioru możesz sprawdzić na <a href="https://inpost.pl/znajdz-paczkomat" target="_blank" rel="noopener">mapie Paczkomatów InPost</a>.
+          </div>
+        </div>
+
+        <!-- M3 Trust & Quality Badges -->
+        <div class="trust-badges">
+          <div class="trust-badge">
+            <div class="trust-badge__icon-box">
+              <span class="material-symbols-outlined">verified_user</span>
+            </div>
+            <div>
+              <div class="trust-badge__title">Gwarancja Jakości</div>
+              <div class="trust-badge__desc">Każdy plik jest weryfikowany przed uruchomieniem druku</div>
+            </div>
+          </div>
+          <div class="trust-badge">
+            <div class="trust-badge__icon-box">
+              <span class="material-symbols-outlined">speed</span>
+            </div>
+            <div>
+              <div class="trust-badge__title">Wysyłka w 24-48h</div>
+              <div class="trust-badge__desc">Błyskawiczna realizacja i dostawa do Paczkomatu 24/7</div>
+            </div>
+          </div>
+          <div class="trust-badge">
+            <div class="trust-badge__icon-box">
+              <span class="material-symbols-outlined">lock</span>
+            </div>
+            <div>
+              <div class="trust-badge__title">Bezpieczna Płatność</div>
+              <div class="trust-badge__desc">Stripe: Karty, BLIK, Przelewy24 z certyfikatem SSL</div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- ===================== NAJNOWSZE NA BLOGU O DRUKU 3D ===================== -->
+      <section class="blog-teaser" aria-labelledby="blog-teaser-title">
+        <div class="blog-teaser__head">
+          <h2 class="faq-title" id="blog-teaser-title" style="margin-bottom: 0;">
+            <span class="material-symbols-outlined" style="color: var(--md-sys-color-primary);">article</span>
+            <span>Poradniki z naszego bloga o druku 3D</span>
+          </h2>
+          <a href="/blog" class="btn btn-outline">
+            <span>Wszystkie artykuły</span>
+            <span class="material-symbols-outlined" style="font-size: 18px;">arrow_forward</span>
+          </a>
+        </div>
+        <div class="related-posts__grid">
+          <a href="/blog/pla-petg-abs-tpu-jaki-material-wybrac" class="related-card related-card--with-img">
+            <img src="/images/materials-3d.jpg" alt="Porównanie filamentów PLA, PETG, ABS i TPU" class="related-card__thumb" loading="lazy" decoding="async" width="800" height="450">
+            <div class="related-card__inner">
+              <span class="blog-card__category">Materiały</span>
+              <h3>PLA, PETG, ABS czy TPU – jaki materiał do druku 3D wybrać?</h3>
+              <span class="related-card__time">5 min czytania</span>
+            </div>
+          </a>
+          <a href="/blog/jak-przygotowac-plik-stl-do-druku-3d" class="related-card related-card--with-img">
+            <img src="/images/blog-cad-3d.jpg" alt="Siatka 3D STL przechodząca w gotowy wydruk" class="related-card__thumb" loading="lazy" decoding="async" width="800" height="450">
+            <div class="related-card__inner">
+              <span class="blog-card__category">Poradniki</span>
+              <h3>Jak przygotować poprawny plik STL do druku 3D? Poradnik krok po kroku</h3>
+              <span class="related-card__time">4 min czytania</span>
+            </div>
+          </a>
+          <a href="/blog/wypelnienie-infill-i-wysokosc-warstwy-jak-wplywaja-na-wytrzymalosc" class="related-card related-card--with-img">
+            <img src="/images/hero-3dprint.jpg" alt="Drukarka 3D drukująca detal warstwa po warstwie" class="related-card__thumb" loading="lazy" decoding="async" width="960" height="540">
+            <div class="related-card__inner">
+              <span class="blog-card__category">Technologia FDM</span>
+              <h3>Wypełnienie (infill) i wysokość warstwy – jak wpływają na wytrzymałość i cenę?</h3>
+              <span class="related-card__time">5 min czytania</span>
+            </div>
+          </a>
+        </div>
+      </section>
+
+    </div>
+  </main>
+
+  <!-- M3 Loading Overlay -->
+  <div class="loading-overlay" id="loading-overlay">
+    <div class="loading-box">
+      <div class="spinner"></div>
+      <p id="loading-text" style="font-weight: 500; font-size: 1rem;">Przetwarzanie...</p>
+    </div>
+  </div>
+
+  <!-- M3 Snackbars (Toast Notifications) -->
+  <div id="toast-container"></div>
+
+  <!-- M3 Footer -->
+  <footer class="footer">
+    <div class="container">
+      <nav class="footer__nav" aria-label="Stopka">
+        <a href="#intro-title">Jak zamówić wydruk 3D</a>
+        <a href="/blog">Blog o druku 3D</a>
+        <a href="#faq-materialy">Materiały do druku 3D</a>
+        <a href="#faq-plik-stl">Przygotowanie pliku STL</a>
+        <a href="#faq">Najczęstsze pytania</a>
+        <a href="/admin" rel="nofollow">Panel administratora</a>
+      </nav>
+      <p>© 2026 Druk3D Studio • Druk 3D na zamówienie z wysyłką do Paczkomatów InPost</p>
+    </div>
+  </footer>
+
+  <!-- Scripts (lekkie skrypty aplikacji; Three.js, Stripe i InPost ładowane są na żądanie dopiero przy użyciu) -->
+  <script defer src="/js/stl-parser.js"></script>
+  <script defer src="/js/app.js"></script>
+</body>
+</html>
