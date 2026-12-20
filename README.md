@@ -41,7 +41,7 @@ STRIPE_WEBHOOK_SECRET=whsec_...
 INPOST_GEOWIDGET_TOKEN=eyJ...
 
 # Hasło do panelu admina
-ADMIN_PASSWORD=MojeSuperHaslo123
+ADMIN_PASSWORD=1234
 ```
 
 ### 3. Uruchom
